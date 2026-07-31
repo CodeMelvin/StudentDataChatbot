@@ -17,7 +17,34 @@
       </div>
     </header>
 
-    <section id="suggest-strip" class="suggest-strip" aria-label="Example questions"></section>
+    <section class="help-bar" aria-label="Help actions">
+      <button id="btn-examples" class="help-btn" type="button">&#128161; Example Questions</button>
+      <button id="btn-help" class="help-btn" type="button">&#8505;&#65039; How it works</button>
+    </section>
+
+    <section id="panel-examples" class="help-panel" aria-label="Example questions" hidden>
+      <p class="panel-title">Not sure what to ask? Tap one of these:</p>
+      <div id="suggest-strip" class="suggest-strip"></div>
+    </section>
+
+    <section id="panel-help" class="help-panel" aria-label="How the bot works" hidden>
+      <p class="panel-title">What you can ask</p>
+      <ul class="rules-list">
+        <li>Student counts &amp; gender (total, male, female)</li>
+        <li>Averages: age, attendance, participation, quiz, assignment, midterm, final, total</li>
+        <li>Best &amp; worst: highest / lowest score for any metric, oldest / youngest student</li>
+        <li>Grades: how many got A / B / C / D / F, pass percentage, grade distribution</li>
+        <li>Overall: one-shot dataset statistics</li>
+      </ul>
+      <p class="panel-title">Good to know</p>
+      <ul class="rules-list">
+        <li>Ask one question at a time</li>
+        <li>Type in English &mdash; or tap an example</li>
+        <li>Max 500 characters per question</li>
+        <li>The bot answers from the 5,000-student dataset, not from the internet</li>
+        <li>It answers dataset-wide facts, not individual records (except the top / bottom performer)</li>
+      </ul>
+    </section>
 
     <main id="messages" class="messages" role="log" aria-live="polite"></main>
 

@@ -5,6 +5,10 @@
   const inputEl = document.getElementById("chat-input");
   const sendBtn = document.getElementById("send-btn");
   const suggestStrip = document.getElementById("suggest-strip");
+  const btnExamples = document.getElementById("btn-examples");
+  const btnHelp = document.getElementById("btn-help");
+  const panelExamples = document.getElementById("panel-examples");
+  const panelHelp = document.getElementById("panel-help");
 
   const IMG_BOT = "/static/img/bot.png";
   const IMG_USER = "/static/img/user.png";
@@ -94,6 +98,26 @@
     }
   }
 
+  function openPanel(panel, button) {
+    const show = panel.hidden;
+    panelExamples.hidden = true;
+    panelHelp.hidden = true;
+    btnExamples.classList.remove("active");
+    btnHelp.classList.remove("active");
+    if (show) {
+      panel.hidden = false;
+      button.classList.add("active");
+    }
+  }
+
+  btnExamples.addEventListener("click", function () {
+    openPanel(panelExamples, btnExamples);
+  });
+
+  btnHelp.addEventListener("click", function () {
+    openPanel(panelHelp, btnHelp);
+  });
+
   function renderSuggestions(suggestions) {
     suggestStrip.innerHTML = "";
     (suggestions || []).slice(0, 12).forEach(function (s) {
@@ -102,6 +126,8 @@
       chip.type = "button";
       chip.textContent = s;
       chip.addEventListener("click", function () {
+        panelExamples.hidden = true;
+        btnExamples.classList.remove("active");
         sendMessage(s);
       });
       suggestStrip.appendChild(chip);
@@ -130,9 +156,9 @@
     });
 
   appendMessage(
-    "Hello! I'm your student data assistant. Ask me about the number of students, " +
-      "highest or lowest scores, averages, attendance, or grade distribution — or " +
-      "tap one of the example questions above.",
+    "Hi! I can answer questions about this dataset of 5,000 students — scores, " +
+      "grades, attendance, and more. Tap \"\uD83D\uDCA1 Example Questions\" to see " +
+      "what you can ask, or \"\u2139\uFE0F How it works\" to read the rules.",
     false
   );
 })();
