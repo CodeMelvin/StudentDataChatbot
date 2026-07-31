@@ -77,45 +77,13 @@ body {
   margin-top: 2px;
 }
 
-.suggest-toggle {
-  width: 40px;
-  height: 40px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-.suggest-toggle:hover {
-  transform: scale(1.08);
-}
-
-.suggest-panel {
-  background: #f7f8fb;
-  border-bottom: 1px solid #e4e7ee;
-  max-height: 40%;
-  overflow-y: auto;
-  padding: 12px 16px;
-}
-
-.suggest-panel.hidden {
-  display: none;
-}
-
-.suggest-hint {
-  font-size: 12px;
-  color: #8a8fa3;
-  margin-bottom: 8px;
-}
-
-.suggest-list {
+.suggest-strip {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  padding: 12px 14px;
+  background: #f7f8fb;
+  border-bottom: 1px solid #e4e7ee;
 }
 
 .suggest-chip {
@@ -123,16 +91,17 @@ body {
   background: #ffffff;
   color: #5a5f73;
   border-radius: 999px;
-  padding: 6px 12px;
+  padding: 7px 13px;
   font-size: 12.5px;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .suggest-chip:hover {
   background: var(--purple);
   border-color: var(--purple);
   color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .messages {
@@ -152,6 +121,18 @@ body {
   display: flex;
   gap: 8px;
   max-width: 85%;
+  animation: message-in 0.22s ease;
+}
+
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .message.user {

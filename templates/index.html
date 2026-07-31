@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Chatbot analisis data mahasiswa berbasis TF-IDF dan Logistic Regression.">
-  <title>Chatbot Analisis Data Mahasiswa</title>
+  <meta name="description" content="Student data analysis chatbot powered by TF-IDF and Logistic Regression.">
+  <title>Student Data Analysis Chatbot</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -12,22 +12,18 @@
     <header class="app-header">
       <img src="{{ url_for('static', filename='img/bot.png') }}" alt="Bot" class="avatar avatar-bot">
       <div class="header-text">
-        <h1>Analisis Data Mahasiswa</h1>
-        <p>TF-IDF + Logistic Regression &middot; 5.000 mahasiswa</p>
+        <h1>Student Data Assistant</h1>
+        <p>TF-IDF + Logistic Regression &middot; 5,000 students</p>
       </div>
-      <button id="suggest-toggle" class="suggest-toggle" title="Daftar pertanyaan" aria-label="Daftar pertanyaan">+</button>
     </header>
 
-    <section id="suggest-panel" class="suggest-panel hidden" aria-hidden="true">
-      <p class="suggest-hint">Pilih pertanyaan untuk dikirim:</p>
-      <div id="suggest-list" class="suggest-list"></div>
-    </section>
+    <section id="suggest-strip" class="suggest-strip" aria-label="Example questions"></section>
 
     <main id="messages" class="messages" role="log" aria-live="polite"></main>
 
     <footer class="input-bar">
-      <input id="chat-input" type="text" placeholder="Tanyakan tentang data nilai mahasiswa..." maxlength="500" autocomplete="off">
-      <button id="send-btn" class="send-btn" aria-label="Kirim">&#10148;</button>
+      <input id="chat-input" type="text" placeholder="Ask about scores, attendance, or grades..." maxlength="500" autocomplete="off">
+      <button id="send-btn" class="send-btn" aria-label="Send message">&#10148;</button>
     </footer>
   </div>
 

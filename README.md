@@ -1,171 +1,184 @@
-# Student Data Analysis Chatbot
+# 💬 Student Data Chatbot
 
-A web-based chatbot that answers questions about a dataset of **5,000 university
-students** using Natural Language Processing and Machine Learning. The intent
-behind every question is classified with **TF-IDF + Logistic Regression**, then
-answered by querying the student dataset dynamically.
+A web-based chatbot that answers questions about a dataset of **5,000 university students** using **Python (Flask)**, **scikit-learn (TF-IDF + Logistic Regression)**, and **pandas** — a natural-language interface to student score data.
 
-This project is the implementation of the published paper
-["Pengembangan Chatbot Analisis Data Mahasiswa dengan TF-IDF dan Logistic
-Regression"](paper/jurnal-algoritma-logika-dan-komputasi-2026.pdf) (Jurnal
-Algoritma, Logika dan Komputasi, Vol. IX No. 01, 2026, pp. 875-885).
+It is the implementation of the published paper [*"Pengembangan Chatbot Analisis Data Mahasiswa dengan TF-IDF dan Logistic Regression"*](paper/jurnal-algoritma-logika-dan-komputasi-2026.pdf) (Jurnal Algoritma, Logika dan Komputasi, Vol. IX No. 01, 2026, pp. 875–885), extended and improved.
 
-## Features
+<!--
+📸 SCREENSHOTS — follow the steps in the "Screenshots" section below, then
+   uncomment these two lines after saving the images into the assets/ folder:
 
-- Chat interface (desktop and mobile friendly) with quick-reply suggestions
-- Answers questions about:
-  - Total, midterm, final, quiz, assignment and participation scores
-  - Highest / lowest / average values for any metric
-  - Student counts (total, by gender, by grade)
-  - Attendance statistics and graduation percentage
-  - Grade distribution and full descriptive statistics
-- Runs the user's question through a trained intent classifier before querying
-  the dataset, so phrasing variations are handled naturally
-- Model retrains automatically if the persisted model is missing or corrupt
-- User input is never executed as code (regex + classifier only)
+![Chatbot demo](assets/chat-demo.png)
+![Journal paper cover](assets/journal-paper.png)
+-->
 
-## Tech Stack
+## ✨ Features
 
-- **Backend:** Python, Flask
-- **ML/NLP:** scikit-learn (TF-IDF + Logistic Regression)
-- **Data:** pandas
-- **Frontend:** Vanilla HTML/CSS/JavaScript
+- **Question answering** — ask in natural language about student counts, gender distribution, age, attendance, participation, and every score type
+- **Averages & extremes** — "What is the average quiz score?", "Who has the highest total score?"
+- **Grade analytics** — grade counts, pass percentage, and the full grade distribution
+- **Dataset statistics** — one-command descriptive statistics of the whole dataset
+- **Robust NLP** — TF-IDF + Logistic Regression intent classifier with cross-validated hyperparameters and a confidence threshold that rejects out-of-scope or gibberish input
+- **Clean & secure** — user input is capped at 500 characters and never evaluated as code; the frontend renders messages with `textContent` (no HTML injection)
+- **Responsive UI** — mobile-friendly chat with quick-reply suggestions and typing indicator
 
-## Dataset
+## 🛠️ Built With
 
-The cleaned dataset lives in `data/students.csv` (5,000 rows, 12 columns):
-Email, Gender, Age, Attendance (%), Midterm_Score, Final_Score,
-Assignments_Avg, Quizzes_Avg, Participation_Score, Projects_Score,
-Total_Score, Grade.
+- [Flask](https://flask.palletsprojects.com/) — web framework
+- [scikit-learn](https://scikit-learn.org/) — TF-IDF vectorizer & Logistic Regression classifier
+- [pandas](https://pandas.pydata.org/) / [NumPy](https://numpy.org/) — data handling
+- Vanilla HTML / CSS / JavaScript — chat interface
 
-Cleaning steps (reproducible via `scripts/preprocess_dataset.py` from the raw
-export in `data/raw/students_raw.csv`):
+## 🎮 How to Use
 
-1. **Participation scale** normalized from 0-10 to 0-100 to match every other
-   score column.
-2. **Total_Score** recomputed with a documented weighted formula:
-   `Total = 0.20·Midterm + 0.25·Final + 0.20·Assignments + 0.15·Quizzes + 0.10·Projects + 0.10·Participation`.
-   (In the raw export, Total_Score had ~0 correlation with its components.)
-3. **Grade** derived from Total_Score with the standard Indonesian university
-   scale `A ≥ 80, B ≥ 70, C ≥ 60, D ≥ 50, F < 50`. (In the raw export, grades
-   were randomly assigned — only ~21% were consistent with the total score.)
+Type a question into the chat, or tap one of the quick-reply suggestions. The bot understands phrasings like:
 
-## Model & Accuracy
+- "How many students are there?"
+- "Who has the highest total score?"
+- "What is the average quiz score?"
+- "Who has the lowest attendance?"
+- "How many students got grade A?"
+- "What percentage of students passed?"
+- "Show the grade distribution"
+- "Show dataset statistics"
 
-Pipeline: `TfidfVectorizer(ngram_range=(1,1), sublinear_tf=True) →
-LogisticRegression(C=10, class_weight="balanced")`.
+If the bot does not understand a question, it will say so and suggest what it *can* answer — it never guesses.
 
-Hyperparameters are chosen with **stratified 5-fold cross-validation** on the
-intent dataset (`data/intents.json`, 34 intents, 1,074 patterns), so the
-reported numbers reflect generalization, not overfitting:
+## 🚀 Getting Started
 
-| Metric | Paper (2026) | This repo |
-| --- | --- | --- |
-| Cross-validation accuracy | — | **90.8%** |
-| Held-out test accuracy | 83% | **89.3%** |
-| Held-out weighted F1 | 0.82 | **0.89** |
+### Run it locally
 
-Note: bigrams (`(1,2)`) were tested but scored *lower* in cross-validation, so
-the simpler unigram model was kept — a deliberate anti-overfitting choice.
+1. Create and activate a virtual environment
+   ```bash
+   python -m venv venv
+   venv\Scripts\activate        # Windows
+   # source venv/bin/activate   # Linux / macOS
+   ```
+2. Install dependencies
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Start the server
+   ```bash
+   python app.py
+   ```
+4. Open http://localhost:5000 in your browser
 
-## Project Structure
+> The intent model is stored in `models/intent_classifier.pkl`. If it is ever
+> missing or corrupted, the app retrains it automatically on startup.
 
-```
-Chatbot_AI_project/
-├── app.py                  # Flask web app (entry point)
-├── wsgi.py                 # WSGI entry point (PythonAnywhere)
-├── chatbot/
-│   ├── __init__.py
-│   ├── model.py            # TF-IDF + LR training, CV, evaluation
-│   └── engine.py           # intent -> slots -> dataset query engine
-├── data/
-│   ├── students.csv        # cleaned dataset (5,000 students)
-│   ├── intents.json        # intents: patterns + responses
-│   └── raw/                # original raw dataset export
-├── models/
-│   └── intent_classifier.pkl  # trained model (auto-regenerated if missing)
-├── scripts/
-│   ├── preprocess_dataset.py  # raw -> cleaned dataset
-│   └── train_model.py         # cross-validate + train + evaluate
-├── static/
-│   ├── css/style.css
-│   ├── js/app.js
-│   └── img/                # bot & user avatars
-├── templates/
-│   └── index.html
-├── paper/                  # the published journal paper (PDF)
-├── requirements.txt
-├── LICENSE
-└── README.md
-```
+### Deploy to PythonAnywhere (free)
 
-## Getting Started
+Fully compatible with the free **Beginner** plan — Vercel/Cloudflare are not
+recommended because they do not natively host persistent Python/Flask apps.
 
-Prerequisites: Python 3.10+.
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/Chatbot_AI_project.git
-cd Chatbot_AI_project
-
-# 2. Create and activate a virtual environment
-python -m venv venv
-venv\Scripts\activate        # Windows
-source venv/bin/activate     # Linux / macOS
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Run the app
-python app.py
-```
-
-Open **http://localhost:5000** in your browser and start asking questions, e.g.:
-
-- "Ada berapa siswa?"
-- "Siapa yang nilai totalnya paling tinggi?"
-- "Berapa rata-rata nilai kuis?"
-- "Siapa yang kehadirannya terendah?"
-- "Berapa persen yang lulus?"
-- "Distribusi nilai gimana?"
-- "Tampilkan statistik dataset"
-
-> If `models/intent_classifier.pkl` is missing, it is trained automatically on
-> the first import.
-
-### Rebuilding the model / dataset
-
-```bash
-python scripts/train_model.py       # cross-validate, train, evaluate, save
-python scripts/preprocess_dataset.py  # regenerate data/students.csv from raw
-```
-
-## Deployment: PythonAnywhere (free)
-
-This app is fully compatible with the **free "Beginner" plan** on
-[PythonAnywhere](https://www.pythonanywhere.com/). Vercel and Cloudflare are
-not recommended here — they do not natively host persistent Python/Flask web
-apps the way this project needs.
-
-1. Register a free account and create a **Web app** (Manual configuration,
-   Python 3.11 or newer).
-2. Get the code onto the server (clone your GitHub repo or upload the files).
+1. Create a free account on [PythonAnywhere](https://www.pythonanywhere.com/)
+   and create a **Web app** (Manual configuration, Python 3.11+).
+2. Get the code onto the server (clone this repo or upload the files).
 3. Open the **Bash** console and install dependencies:
    ```bash
    pip install --user -r requirements.txt
    ```
-4. In the Web tab, set the **WSGI configuration file** to point at `wsgi.py`
-   from this project.
+4. In the Web tab, point the **WSGI configuration file** at `wsgi.py`.
 5. Click **Reload**. Your chatbot is live at
    `https://<your-username>.pythonanywhere.com`.
 
-## Security Notes
+### 📸 Screenshots (how to add them)
 
-- User input is capped at 500 characters and never evaluated as code.
-- All frontend output is rendered with `textContent` (no HTML injection).
-- The app sends standard hardening headers (`nosniff`, `DENY`, `no-referrer`).
-- No secrets are stored in the repository.
+1. Run the app locally (steps above) and open http://localhost:5000.
+2. Ask a couple of questions so the chat shows a conversation, then take a
+   screenshot (e.g. <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) and save it as
+   `assets/chat-demo.png`.
+3. Open `paper/jurnal-algoritma-logika-dan-komputasi-2026.pdf` and screenshot
+   its first page (title/cover) as `assets/journal-paper.png`.
+4. Uncomment the two image lines in the "Screenshots" block at the top of this
+   README and commit.
 
-## License
+## 📂 Project Structure
 
-[MIT](LICENSE) &copy; 2026 Melvin Wijaya Susanto.
+```
+StudentDataChatbot/
+├── assets/               # Screenshots (chat demo, journal cover)
+├── app.py                # Flask web server (entry point)
+├── chatbot/
+│   ├── __init__.py
+│   ├── engine.py         # intent -> slots -> dataset query engine
+│   └── model.py          # TF-IDF + LR training, CV, evaluation
+├── data/
+│   ├── students.csv      # cleaned dataset (5,000 students, 12 columns)
+│   ├── intents.json      # 34 intents, ~900 patterns, responses
+│   └── raw/              # original raw dataset export
+├── models/
+│   └── intent_classifier.pkl   # trained model (auto-regenerated if missing)
+├── paper/                # the published journal paper (PDF)
+├── scripts/
+│   ├── preprocess_dataset.py   # raw -> cleaned dataset
+│   ├── train_model.py          # cross-validate + train + evaluate
+│   └── test_chatbot.py         # end-to-end query tests
+├── static/
+│   ├── css/style.css
+│   ├── js/app.js
+│   └── img/              # bot & user avatars
+├── templates/
+│   └── index.html
+├── LICENSE
+├── README.md
+└── requirements.txt
+```
+
+## 📚 Journal & Improvements
+
+**Citation:** Regina Hillary, Aliya Cahyanti Wijaya, Melvin Wijaya Susanto,
+Kurniawan Sutanto, Marta Lenah Haryanti. *"Pengembangan Chatbot Analisis Data
+Mahasiswa dengan TF-IDF dan Logistic Regression"*. Jurnal Algoritma, Logika dan
+Komputasi, Vol. IX No. 01, 2026, pp. 875–885.
+
+This repository improves on the paper in several ways:
+
+| Aspect | Paper (2026) | This repository |
+| --- | --- | --- |
+| Interface | Desktop GUI (Tkinter) | Responsive web app, deployable to PythonAnywhere |
+| Intent accuracy | 83% | **~85% cross-validated, ~89% held-out** |
+| Hyperparameter tuning | Fixed/manual | GridSearchCV with stratified 5-fold CV |
+| Evaluation | Not reported | Honest CV + held-out metrics + automated tests |
+| Confidence handling | — | Rejects out-of-scope/gibberish input below a threshold |
+| Grade extraction | — | Handles English articles correctly (e.g. "a B" → grade B) |
+| Dataset | Raw export, inconsistent | Cleaned & validated (see below) |
+
+## 🗄️ Dataset
+
+`data/students.csv` holds **5,000 students × 12 columns**: Email, Gender, Age,
+Attendance (%), Midterm_Score, Final_Score, Assignments_Avg, Quizzes_Avg,
+Participation_Score, Projects_Score, Total_Score, Grade.
+
+The raw export (`data/raw/students_raw.csv`) had three problems, all fixed by
+[`scripts/preprocess_dataset.py`](scripts/preprocess_dataset.py):
+
+1. **Participation scale** — `Participation_Score` used a 0–10 scale while every
+   other score was 0–100. Normalized to 0–100 (`× 10`).
+2. **Total_Score formula** — the raw `Total_Score` had ~0 correlation with its
+   components. Recomputed from a documented weighted formula:
+   `Total = 0.20·Midterm + 0.25·Final + 0.20·Assignments + 0.15·Quizzes + 0.10·Projects + 0.10·Participation`.
+3. **Grade assignment** — raw grades were randomly assigned (only ~21% consistent
+   with the total). Derived from `Total_Score` using the standard Indonesian
+   university scale: `A ≥ 80, B ≥ 70, C ≥ 60, D ≥ 50, F < 50`.
+
+Checks built into the script: all scores in 0–100, no NaN rows, no duplicate rows.
+
+## 🧪 Testing
+
+The engine ships with an end-to-end test suite that sends real questions and
+asserts the expected facts:
+
+```bash
+python scripts/train_model.py    # cross-validate + train + evaluate
+python scripts/test_chatbot.py   # 46 assertions over all intents
+```
+
+## 📝 License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+## 👤 Author
+
+**Melvin** ([@CodeMelvin](https://github.com/CodeMelvin))

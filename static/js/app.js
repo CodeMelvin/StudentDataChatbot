@@ -4,9 +4,10 @@
   const messagesEl = document.getElementById("messages");
   const inputEl = document.getElementById("chat-input");
   const sendBtn = document.getElementById("send-btn");
-  const suggestToggle = document.getElementById("suggest-toggle");
-  const suggestPanel = document.getElementById("suggest-panel");
-  const suggestList = document.getElementById("suggest-list");
+  const suggestStrip = document.getElementById("suggest-strip");
+
+  const IMG_BOT = "/static/img/bot.png";
+  const IMG_USER = "/static/img/user.png";
 
   let busy = false;
 
@@ -20,8 +21,8 @@
 
     const avatar = document.createElement("img");
     avatar.className = "avatar";
-    avatar.src = isUser ? "img/user.png" : "img/bot.png";
-    avatar.alt = isUser ? "Anda" : "Bot";
+    avatar.src = isUser ? IMG_USER : IMG_BOT;
+    avatar.alt = isUser ? "You" : "Bot";
 
     const bubble = document.createElement("div");
     bubble.className = "bubble";
@@ -40,7 +41,7 @@
 
     const avatar = document.createElement("img");
     avatar.className = "avatar";
-    avatar.src = "img/bot.png";
+    avatar.src = IMG_BOT;
     avatar.alt = "Bot";
 
     const bubble = document.createElement("div");
@@ -80,12 +81,12 @@
       const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        appendMessage(data.error || "Terjadi kesalahan. Coba lagi.", false);
+        appendMessage(data.error || "Something went wrong. Please try again.", false);
       } else {
-        appendMessage(data.reply || "Maaf, belum ada jawaban.", false);
+        appendMessage(data.reply || "Sorry, no answer was returned.", false);
       }
     } catch (err) {
-      appendMessage("Koneksi ke server gagal. Coba lagi.", false);
+      appendMessage("Connection to the server failed. Please try again.", false);
     } finally {
       typing.remove();
       busy = false;
@@ -94,8 +95,8 @@
   }
 
   function renderSuggestions(suggestions) {
-    suggestList.innerHTML = "";
-    suggestions.forEach(function (s) {
+    suggestStrip.innerHTML = "";
+    (suggestions || []).slice(0, 12).forEach(function (s) {
       const chip = document.createElement("button");
       chip.className = "suggest-chip";
       chip.type = "button";
@@ -103,7 +104,7 @@
       chip.addEventListener("click", function () {
         sendMessage(s);
       });
-      suggestList.appendChild(chip);
+      suggestStrip.appendChild(chip);
     });
   }
 
@@ -115,11 +116,6 @@
     if (event.key === "Enter") {
       sendMessage(inputEl.value);
     }
-  });
-
-  suggestToggle.addEventListener("click", function () {
-    const hidden = suggestPanel.classList.toggle("hidden");
-    suggestToggle.setAttribute("aria-expanded", String(!hidden));
   });
 
   fetch("api/suggestions")
@@ -134,8 +130,9 @@
     });
 
   appendMessage(
-    "Halo! Saya chatbot analisis data mahasiswa. " +
-      "Tanyakan hal-hal seperti jumlah siswa, nilai tertinggi/terendah, rata-rata nilai, kehadiran, hingga distribusi nilai.",
+    "Hello! I'm your student data assistant. Ask me about the number of students, " +
+      "highest or lowest scores, averages, attendance, or grade distribution — or " +
+      "tap one of the example questions above.",
     false
   );
 })();

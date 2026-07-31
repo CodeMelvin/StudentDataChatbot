@@ -42,30 +42,34 @@ CONFIDENCE_THRESHOLD = 0.35
 # Regex (compiled once) -> DataFrame column. The first match wins, so more
 # specific patterns are listed first. Order matters.
 PATTERN_TO_COLUMN = [
-    (re.compile(r"(?:nilai\s*)?(?:final|uas)", re.IGNORECASE), "Final_Score"),
-    (re.compile(r"(?:nilai\s*)?(?:midterm|uts)", re.IGNORECASE), "Midterm_Score"),
-    (re.compile(r"(?:nilai\s*)?total", re.IGNORECASE), "Total_Score"),
-    (re.compile(r"(?:absen|kehadiran|hadir)", re.IGNORECASE), "Attendance (%)"),
-    (re.compile(r"(?:tugas|assignment)", re.IGNORECASE), "Assignments_Avg"),
-    (re.compile(r"(?:kuis|quiz)", re.IGNORECASE), "Quizzes_Avg"),
-    (re.compile(r"partisipasi", re.IGNORECASE), "Participation_Score"),
-    (re.compile(r"lulus", re.IGNORECASE), "Lulus"),
-    (re.compile(r"(?:usia|umur)", re.IGNORECASE), "Age"),
+    (re.compile(r"final", re.IGNORECASE), "Final_Score"),
+    (re.compile(r"midterm", re.IGNORECASE), "Midterm_Score"),
+    (re.compile(r"total", re.IGNORECASE), "Total_Score"),
+    (re.compile(r"attendance", re.IGNORECASE), "Attendance (%)"),
+    (re.compile(r"assignment", re.IGNORECASE), "Assignments_Avg"),
+    (re.compile(r"quiz", re.IGNORECASE), "Quizzes_Avg"),
+    (re.compile(r"participation", re.IGNORECASE), "Participation_Score"),
+    (re.compile(r"pass", re.IGNORECASE), "Lulus"),
+    (re.compile(r"distribution", re.IGNORECASE), "Distribusi"),
+    (re.compile(r"statistic", re.IGNORECASE), "Statistik"),
+    (re.compile(r"age", re.IGNORECASE), "Age"),
     (re.compile(r"grade", re.IGNORECASE), "Grade"),
-    (re.compile(r"jumlah", re.IGNORECASE), "JumSis"),
-    (re.compile(r"distribusi", re.IGNORECASE), "Distribusi"),
-    (re.compile(r"statistik", re.IGNORECASE), "Statistik"),
+    (re.compile(r"count", re.IGNORECASE), "JumSis"),
 ]
 
-RE_AVERAGE = re.compile(r"rata|average|avg|\bmean\b", re.IGNORECASE)
-RE_MAX = re.compile(r"tertinggi|tertua|paling\s+tinggi|paling\s+besar|terbesar|terbaik|paling\s+bagus", re.IGNORECASE)
-RE_MIN = re.compile(r"terendah|termuda|paling\s+rendah|paling\s+kecil|terkecil|paling\s+buruk|terburuk|paling\s+jelek", re.IGNORECASE)
-RE_GRADE_INLINE = re.compile(r"(?:nilai|grade)\s+([A-F])\b", re.IGNORECASE)
+RE_AVERAGE = re.compile(r"average|avg|\bmean\b", re.IGNORECASE)
+RE_MAX = re.compile(r"highest|oldest|best|largest|max", re.IGNORECASE)
+RE_MIN = re.compile(r"lowest|youngest|worst|smallest|min", re.IGNORECASE)
+RE_GRADE_INLINE = re.compile(r"\bgrade\s+([A-F])\b", re.IGNORECASE)
 RE_GRADE_ALONE = re.compile(r"\b([A-F])\b", re.IGNORECASE)
 
-FALLBACK_UNKNOWN = "Maaf, saya belum memahami pertanyaan itu. Coba tanyakan hal lain seputar data nilai siswa."
-FALLBACK_ERROR = "Maaf, terjadi kendala saat memproses pertanyaan. Coba lagi dengan pertanyaan yang lebih sederhana."
-FALLBACK_EMPTY = "Tidak ada data yang cocok dengan kriteria tersebut."
+FALLBACK_UNKNOWN = ("I'm not sure how to answer that. I can help with questions about "
+                    "total, midterm, and final scores, quizzes, assignments, participation, "
+                    "attendance, grades, and basic dataset statistics. Try rephrasing, or "
+                    "tap one of the example questions above.")
+FALLBACK_ERROR = "Sorry, something went wrong while processing your question. Please try a simpler question."
+FALLBACK_EMPTY = ("I couldn't find data that matches that question. Try a different filter, "
+                  "for example: how many students got grade A?")
 
 # Number of matching students shown before the reply collapses the rest.
 MAX_STUDENTS_SHOWN = 3
@@ -110,20 +114,34 @@ def extract_slots(intent_tag: str, user_input: str) -> dict:
 
     if "grade" in intent_tag.lower():
         match = RE_GRADE_INLINE.search(user_input)
-        if not match:
-            match = RE_GRADE_ALONE.search(user_input)
         if match:
             grade = match.group(1).upper()
-            if grade in VALID_GRADES:
-                slots["grade"] = grade
+        else:
+            # Fall back to the LAST standalone letter (A-F) in the input. Scanning
+            # from the end avoids misreading the English article "a" as grade A
+            # (e.g. "students that have a B" should extract B, not A).
+            grade_matches = list(RE_GRADE_ALONE.finditer(user_input))
+            if grade_matches:
+                grade = grade_matches[-1].group(1).upper()
+            else:
+                grade = None
+        if grade and grade in VALID_GRADES:
+            slots["grade"] = grade
 
     tag_lower = intent_tag.lower()
-    if "perempuan" in tag_lower:
+    if "female" in tag_lower:
         slots["Gender"] = "Female"
-    elif "laki" in tag_lower:
+    elif "male" in tag_lower:
         slots["Gender"] = "Male"
 
     return slots
+
+
+def _fmt(value):
+    """Format a number for display, dropping a trailing '.0' when present."""
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return value
 
 
 def _format_students(emails) -> str:
@@ -148,7 +166,7 @@ def run_query(slots: dict) -> list:
 
     if column == "Lulus":
         passed = q[q["Grade"].isin(["A", "B", "C"])]
-        return [{"value": round((len(passed) / len(df)) * 100, 2)}]
+        return [{"value": _fmt(round((len(passed) / len(df)) * 100, 2))}]
 
     if column == "Grade":
         grade = slots.get("grade")
@@ -168,7 +186,7 @@ def run_query(slots: dict) -> list:
 
     if column == "Distribusi":
         counts = q["Grade"].value_counts().reindex(["A", "B", "C", "D", "F"])
-        lines = [f"  {grade}: {int(count)} siswa" for grade, count in counts.items() if int(count) > 0]
+        lines = [f"  {grade}: {int(count)} students" for grade, count in counts.items() if int(count) > 0]
         return [{"value": "\n".join(lines)}]
 
     if "Gender" in slots:
@@ -183,12 +201,12 @@ def run_query(slots: dict) -> list:
         value = q[column].max() if slots["extreme"] == "max" else q[column].min()
         matches = q[q[column] == value]
         emails = _format_students(matches["Email"].tolist())
-        return [{"email": emails, "value": value}]
+        return [{"email": emails, "value": _fmt(value)}]
 
     if "average" in slots:
         if q.empty:
             return []
-        return [{"value": round(q[column].mean(), 2)}]
+        return [{"value": _fmt(round(q[column].mean(), 2))}]
 
     return []
 

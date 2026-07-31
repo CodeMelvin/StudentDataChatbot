@@ -36,38 +36,18 @@ def suggestions():
     return jsonify(
         {
             "suggestions": [
-                "Ada berapa siswa?",
-                "Siapa yang nilai totalnya paling tinggi?",
-                "Siapa yang nilai totalnya paling rendah?",
-                "Berapa rata-rata nilai total siswa?",
-                "Berapa siswa perempuan?",
-                "Berapa siswa laki-laki?",
-                "Berapa rata-rata usia siswa?",
-                "Siapa yang paling tua usianya?",
-                "Siapa yang paling muda usianya?",
-                "Siapa yang nilai kuisnya tertinggi?",
-                "Siapa yang nilai kuisnya terendah?",
-                "Berapa rata-rata nilai kuis?",
-                "Siapa yang nilai tugasnya tertinggi?",
-                "Siapa yang nilai tugasnya terendah?",
-                "Berapa rata-rata nilai tugas?",
-                "Siapa yang partisipasinya tertinggi?",
-                "Siapa yang partisipasinya terendah?",
-                "Berapa rata-rata partisipasi?",
-                "Siapa yang kehadirannya tertinggi?",
-                "Siapa yang kehadirannya terendah?",
-                "Berapa rata-rata kehadiran?",
-                "Berapa siswa yang dapat nilai A?",
-                "Berapa persen yang lulus?",
-                "Siapa yang nilai midtermnya tertinggi?",
-                "Berapa rata-rata nilai midterm?",
-                "Siapa yang nilai finalnya tertinggi?",
-                "Berapa rata-rata nilai final?",
-                "Distribusi nilai gimana?",
-                "Tampilkan statistik dataset",
-                "Halo",
-                "Terima kasih",
-                "Dadah",
+                "How many students are there?",
+                "Who has the highest total score?",
+                "Who has the lowest total score?",
+                "What is the average total score?",
+                "How many female students are there?",
+                "How many male students are there?",
+                "Who has the highest attendance?",
+                "Who has the lowest attendance?",
+                "What is the average quiz score?",
+                "How many students got grade A?",
+                "What percentage of students passed?",
+                "Show the grade distribution",
             ]
         }
     )
@@ -80,10 +60,10 @@ def chat():
     message = data.get("message")
 
     if not isinstance(message, str) or not message.strip():
-        return jsonify({"error": "Pesan tidak boleh kosong."}), 400
+        return jsonify({"error": "Message must not be empty."}), 400
 
     if len(message) > MAX_INPUT_LENGTH:
-        return jsonify({"error": f"Pesan terlalu panjang (maksimal {MAX_INPUT_LENGTH} karakter)."}), 400
+        return jsonify({"error": f"Message too long (maximum {MAX_INPUT_LENGTH} characters)."}), 400
 
     return jsonify({"reply": respond(message)})
 

@@ -1,581 +1,695 @@
 {
-  "intents": [    
+  "intents": [
     {
       "tag": "greeting",
       "patterns": [
-        "hi", "halo halo hi", "hi hi hello", "hey hey",
-        "yo", "hey", "yo whatsup", "whats up", "hey there", "heya",
-        "hello", "good morning", "good afternoon", "good evening",
-        "selamat malam", "pagi", "sore", "halo apa kabar", "hai apa kabar",
-        "Hai",
-        "Halo",
-        "Selamat pagi",
-        "Selamat siang",
-        "Selamat sore",
-        "Apa kabar?",
-        "Permisi",
-        "Pagi semuanya",
-        "Halo bot",
-        "Hai teman",
-        "Selamat datang",
-        "Assalamualaikum",
-        "Hai, boleh tanya?",
-        "Saya ingin mulai",
-        "Ada orang di sini?"
+        "hi", "hello", "hey", "hello there", "hi there", "good morning",
+        "good afternoon", "good evening", "how are you", "whats up", "hey bot",
+        "hello bot", "greetings", "good day", "how is it going",
+        "hi, can I ask something", "I want to start", "are you there", "yo",
+        "morning", "evening", "hey there", "hi buddy", "hello friend",
+        "good morning everyone", "what can you do", "how can you help me",
+        "help me please", "what questions can I ask", "is anyone there",
+        "can I ask a question", "I have a question"
       ],
-      "responses": ["Halo! Ada yang bisa saya bantu?", "Hai, senang bertemu denganmu!", "Selamat datang, ada yang ingin kamu tanyakan?"]
+      "responses": [
+        "Hello! How can I help you?",
+        "Hi there! What would you like to know about the student data?",
+        "Hello! Feel free to ask about scores, attendance, or grades."
+      ]
     },
 
     {
       "tag": "goodbye",
       "patterns": [
-        "Sampai jumpa", "Dadah bot", "Dadah yaa", "Bye",
-        "Goodbye", "Byeee",
-        "Dadah",
-        "Selamat tinggal",
-        "Sampai nanti",
-        "Sampai besok",
-        "Saya pamit dulu",
-        "Sampai ketemu lagi",
-        "Saya pergi dulu ya",
-        "Terima kasih, sampai jumpa",
-        "Bye bye",
-        "Saya keluar dulu",
-        "Selesai dulu ya",
-        "Udahan dulu",
-        "Oke, saya cabut",
-        "Sudahi dulu ya"
+        "goodbye", "bye", "see you", "see you later", "see you tomorrow",
+        "farewell", "bye bye", "good night", "I have to go", "I am leaving now",
+        "thats all for now", "okay I am off", "goodbye bot", "see you soon",
+        "good night bye", "take care", "see you again", "i am done",
+        "that is enough for today", "ending the session", "lets stop here",
+        "bye for now", "talk to you later", "got to go"
       ],
-      "responses": ["Sampai jumpa lagi!", "Terima kasih sudah menggunakan layanan ini!", "Semoga harimu menyenangkan!"]
+      "responses": [
+        "Goodbye!",
+        "Thank you for using this service!",
+        "See you next time!"
+      ]
     },
-    
+
     {
       "tag": "thanks",
       "patterns": [
-        "Terima kasih",
-        "Makasih ya",
-        "Thanks",
-        "Thank you",
-        "Tengkyu",
-        "Terima kasih banyak",
-        "Makasih banget",
-        "Trimakasih",
-        "Trims",
-        "Saya sangat berterima kasih",
-        "Terima kasih atas bantuannya",
-        "Makasih banyak ya",
-        "Thanks ya bot",
-        "Terima kasih sebelumnya",
-        "Bot, makasih ya"
+        "thank you", "thanks", "thanks a lot", "thank you very much",
+        "much appreciated", "thank you for your help", "thanks for helping",
+        "thanks bot", "thanks a bunch", "I appreciate it", "thank you so much",
+        "thank you in advance", "thanks a million", "many thanks",
+        "thank you kindly", "great thanks", "thanks for the answer",
+        "thanks for the info", "i am grateful", "appreciate your help",
+        "cheers"
       ],
-      "responses": ["Sama-sama!", "Dengan senang hati!", "Kapan saja!"]
-    },
-    
-    {
-      "tag": "nilai_total_terendah",
-      "patterns": [
-        "Siapa yang nilai totalnya paling rendah?", "Nilai total terendah siapa?", "Siapa yang dapat nilai akhir paling kecil?", "Total skor paling rendah siapa?", "Siapa ranking paling bawah?",
-        "Siapa yang skornya paling kecil?", "Siapa dengan total nilai terendah?", "Siapa yang nilainya jelek banget?", "Siapa nilai totalnya anjlok?", "Nilai total siapa yang paling rendah?",
-        "Skor akhir terendah siapa?", "Siapa yang di posisi terbawah nilai total?", "Nilai total terburuk siapa?", "Siapa yang dapat nilai total paling rendah di kelas?", "Siapa punya total skor paling rendah?",
-        "Siapa dengan nilai akhir terendah?", "Siapa peringkat bawah total nilai?", "Nilai minimal total siapa?", "Total skor terendah didapat siapa?", "Siapa yang nilai totalnya nyungsep?",
-        "Siapa yang performanya paling rendah?", "Siapa yang gagal total?", "Nilai total paling kecil dimiliki siapa?", "Siapa yang drop banget nilainya?", "Siapa siswa dengan nilai total terendah?",
-        "Siapa yang jatuh di total skor?", "Nilai total siapa menyedihkan?", "Siapa yang terpuruk nilainya?", "Siapa yang paling hancur secara total nilai?", "Total nilai siapa paling jeblok?",
-        "Siapa yang nilainya gak nyampe total?", "Siapa yang ranking terakhir dari total nilai?", "Siapa yang punya total score terendah?", "Nilai akhir paling rendah siapa?", "Siapa siswa dengan skor akhir terendah?",
-        "Siapa yang total nilainya minim banget?", "Siapa dapat nilai total paling buruk?", "Total nilai siswa siapa paling rendah?",         "Nilai total siapa di dasar?", "Siapa yang paling rendah performa keseluruhannya?",
-        "Siapa siswa dengan nilai terburuk?", "Siapa yang paling jelek nilainya?", "Nilai terendah siapa?", "Siapa ranking terakhir?"
-      ],
-      "responses": ["Siswa dengan nilai total terendah adalah: {email} dengan skor total {value}."]
+      "responses": [
+        "You are welcome!",
+        "Happy to help!",
+        "Anytime!"
+      ]
     },
 
     {
-      "tag": "nilai_total_tertinggi",
+      "tag": "total_lowest",
       "patterns": [
-        "Siapa yang nilai totalnya paling tinggi?", "Nilai total tertinggi siapa?", "Siapa yang dapat nilai akhir tertinggi?", "Total skor paling tinggi siapa?", "Siapa ranking paling atas?",
-        "Siapa yang skornya paling besar?", "Siapa dengan total nilai tertinggi?", "Siapa yang unggul di total nilai?", "Siapa juara nilai total?", "Nilai total siapa yang paling tinggi?",
-        "Skor akhir tertinggi siapa?", "Siapa ranking pertama di total nilai?", "Nilai total terbaik siapa?", "Siapa yang dapat nilai penuh?", "Siapa punya total skor paling tinggi?",
-        "Siapa dengan nilai akhir paling tinggi?", "Siapa peringkat atas total nilai?", "Nilai maksimal total siapa?", "Total skor tertinggi didapat siapa?", "Siapa yang dapat skor sempurna?",
-        "Siapa yang unggul di keseluruhan nilai?", "Siapa dengan skor total terbesar?", "Siapa yang nilainya paling oke secara keseluruhan?", "Nilai tertinggi di semua aspek siapa?", "Siapa siswa dengan nilai tertinggi total?",
-        "Siapa yang dominan di total skor?", "Nilai total tertinggi dimiliki siapa?", "Siapa yang paling unggul nilainya?", "Siapa yang menang total nilai?", "Total nilai siapa luar biasa?",
-        "Siapa yang paling tinggi performanya?", "Siapa yang skornya juara?", "Siapa yang nilainya nyaris sempurna?", "Nilai total tertinggi di kelas siapa?", "Siapa yang gak ada saingan di nilai total?",
-        "Nilai akhir tertinggi siapa?", "Siapa yang nilai totalnya bagus banget?", "Siapa siswa dengan total nilai paling tinggi?", "Siapa dapat skor total maksimal?", "Siapa yang top skor nilai total?",
-        "Siapa siswa terbaik?", "Siapa juara kelas?", "Nilai tertinggi siapa?", "Siapa yang paling unggul di kelas?", "Siapa ranking satu?"
+        "who has the lowest total score", "who got the lowest total score",
+        "lowest total score", "which student has the lowest total score",
+        "who is at the bottom", "who has the worst total score",
+        "who scored lowest overall", "who ranked last",
+        "who has the minimum total score", "who is the worst student overall",
+        "lowest total score is who", "who scored the least overall",
+        "who is the last ranked student", "who has the lowest overall score",
+        "who performed the worst overall", "who has the lowest overall grade",
+        "student with the lowest total score", "who has the lowest total",
+        "who is the worst student", "the worst student",
+        "who is at the bottom of the class", "who has the poorest total score",
+        "lowest overall average belongs to who", "who failed overall",
+        "which student ranked at the bottom", "who is the least good student",
+        "who has the smallest total score", "who is the last in ranking",
+        "who is the weakest student overall", "tell me the worst performing student"
       ],
-      "responses": ["Siswa dengan nilai total tertinggi adalah: {email} dengan skor total {value}."]
-    },
-    
-    {
-      "tag": "jumlah_perempuan",
-      "patterns": [
-        "Ada berapa siswa perempuan?", "Ada berapa siswa wanita?", "ada berapa jumlah wanita?", "ada berapa wanita?",
-        "jumlah siswa wanita berapa?", "ada berapa jumlah siswa wanita?",
-        "Jumlah siswi berapa?",
-        "Berapa banyak siswa cewek?",
-        "Berapa siswi?",
-        "Tunjukkan jumlah siswi",
-        "Jumlah murid perempuan berapa?",
-        "Siswa perempuan ada berapa?",
-        "Cewek berapa orang?",
-        "Berapa total siswi?",
-        "Bisa kasih tahu berapa murid cewek?",
-        "Yang perempuan ada berapa?",
-        "Berapa jumlah siswi keseluruhan?",
-        "Tolong tampilkan jumlah siswa perempuan",
-        "Perempuan di kelas ini ada berapa?",
-        "Jumlah cewek dalam data berapa?",
-        "Berapa perempuan?", "Berapa jumlah perempuan?"
-      ],
-      "responses": ["Jumlah siswa perempuan adalah: {value}."]
+      "responses": [
+        "The student with the lowest total score is: {email} with a total score of {value}."
+      ]
     },
 
     {
-      "tag": "jumlah_laki",
+      "tag": "total_highest",
       "patterns": [
-        "ada berapa pria?", "Jumlah siswa pria", "Ada berapa jumlah pria?", "Berapa jumlah siswa pria?",
-        "Ada berapa siswa laki-laki?",
-        "Jumlah siswa cowok?",
-        "Berapa banyak siswa laki?",
-        "Siswa cowo ada berapa?",
-        "Cowoknya ada berapa?",
-        "Jumlah murid laki-laki berapa?",
-        "Tunjukkan jumlah siswa pria",
-        "Laki-laki berapa orang?",
-        "Berapa total siswa cowo?",
-        "Bisa kasih tahu berapa murid laki-laki?",
-        "Yang cowo ada berapa?",
-        "Berapa jumlah siswa pria?",
-        "Tolong tampilkan jumlah siswa laki-laki",
-        "Laki-laki di kelas ini ada berapa?",
-        "Jumlah cowo dalam data berapa?",
-        "Berapa laki laki?", "Berapa jumlah laki laki?"
+        "who has the highest total score", "who got the highest total score",
+        "highest total score", "which student has the highest total score",
+        "who is at the top", "who has the best total score",
+        "who scored highest overall", "who ranked first",
+        "who has the maximum total score", "who is the top student",
+        "who is the best student", "who ranked top",
+        "highest total score is who", "who scored the most overall",
+        "who is the valedictorian", "who achieved the highest overall score",
+        "student with the highest total score", "who has the highest total",
+        "who is the top of the class", "best overall student",
+        "who performed best overall", "who has the largest total score",
+        "who leads the ranking", "who is number one in the class",
+        "which student is the best overall", "who has the greatest total score",
+        "who got the highest overall score", "tell me the best performing student",
+        "who is at the top of the class", "who has the maximum overall score",
+        "which student topped the class", "who topped the class",
+        "who came first in the class", "who is the class topper"
       ],
-      "responses": ["Jumlah siswa laki-laki adalah: {value}."]
-    },
-    
-    {
-      "tag": "usia_rata",
-      "patterns": [
-        "Berapa rata-rata usia siswa?",
-        "Umur rata-rata siswa berapa?",
-        "Rata-rata umur siswa?",
-        "Berapa usia rata-rata?",
-        "Umur siswa rata-rata?",
-        "Usia rata-rata mereka berapa?",
-        "Rata-rata umur murid?",
-        "Usia rata-rata?",
-        "Tolong beri tahu usia rata-rata siswa",
-        "Saya ingin tahu rata-rata umur siswa",
-        "Berapa umur rata-rata dari semua siswa?",
-        "Bisa sebutkan usia rata-rata murid?",
-        "Rata-rata umur keseluruhan berapa?",
-        "Berapa kira-kira rata-rata usia siswa?",
-        "Usia tengah para siswa itu berapa?",
-        "Rata rata umur siswa?",
-        "Berapa rata rata umur?"
-      ],
-      "responses": ["Rata-rata usia siswa adalah: {value}."]
+      "responses": [
+        "The student with the highest total score is: {email} with a total score of {value}."
+      ]
     },
 
     {
-      "tag": "usia_tertua",
+      "tag": "count_female",
       "patterns": [
-        "siapa yang memiliki usia tertua", "siapa yang paling tua usianya", "siapa yang usia tertuanya", "siapa yang paling senior di kelas", "siapa yang paling tua di antara siswa",
-        "siapa yang memiliki usia paling tua", "siapa yang usia tertua di kelas", "siapa yang paling tua usianya di kelas", "siapa yang sudah lebih tua", "siapa yang usia terbesarnya",
-        "siapa yang paling tua di kelas ini", "siapa yang paling senior di kelas ini", "siapa yang memiliki usia paling tua di kelas", "siapa yang lebih tua dari yang lain", "siapa yang lebih tua di antara teman-temannya",
-        "siapa yang sudah lebih tua dibandingkan yang lain", "siapa yang usianya paling tua di semester ini", "siapa yang paling tua di kelas ini", "siapa yang lebih senior di kelas", "siapa yang sudah paling tua",
-        "siapa yang punya usia tertua di kelas ini", "siapa yang usianya paling tinggi", "siapa yang paling senior di semester ini", "siapa yang lebih tua di kelas", "siapa yang paling tua di seluruh kelas",
-        "siapa yang usia tertuanya paling tinggi", "siapa yang lebih tua di antara semua siswa", "siapa yang usia tertua di semester ini", "siapa yang paling senior dalam kelas ini", "siapa yang memiliki usia tertua di semester ini",
-        "siapa yang usia tertua di antara semua siswa", "siapa yang memiliki usia paling tua di semester ini", "siapa yang paling senior di antara teman-teman", "siapa yang paling tua dibandingkan teman-temannya", "siapa yang usianya paling tinggi di kelas",
-        "siapa yang memiliki usia tertua di antara teman-temannya", "siapa yang paling tua dalam kelas", "siapa yang paling senior dalam semester ini", "siapa yang memiliki usia tertua di antara seluruh kelas"
+        "how many female students are there", "how many female students",
+        "number of female students", "how many women are in the dataset",
+        "how many girls are there", "count of female students",
+        "how many female students in total", "how many women are there",
+        "how many female", "total number of female students",
+        "how many students are female", "what is the number of female students",
+        "how many girls are in the data", "tell me the number of female students",
+        "how many female students in the dataset", "how many women in the class",
+        "count of women", "how many girls in total",
+        "female student count", "what is the count of female students",
+        "how many girls are enrolled", "number of women in the dataset",
+        "how many female students are enrolled", "women count",
+        "how many girls in the dataset"
       ],
-      "responses": ["Siswa paling tua adalah: {email} dengan usia {value}."]
+      "responses": [
+        "Number of female students: {value}."
+      ]
     },
 
     {
-      "tag": "usia_termuda",
+      "tag": "count_male",
       "patterns": [
-        "siapa yang memiliki usia termuda", "siapa yang paling muda usianya", "siapa yang usia termudanya", "siapa yang paling muda di kelas", "siapa yang paling muda di antara siswa",
-        "siapa yang memiliki usia paling muda", "siapa yang usia termuda di kelas", "siapa yang paling muda usianya di kelas", "siapa yang lebih muda", "siapa yang usia terkecil",
-        "siapa yang paling muda di kelas ini", "siapa yang paling junior di kelas ini", "siapa yang memiliki usia paling muda di kelas", "siapa yang lebih muda dari yang lain", "siapa yang lebih muda di antara teman-temannya",
-        "siapa yang sudah lebih muda dibandingkan yang lain", "siapa yang usianya paling muda di semester ini", "siapa yang paling muda di kelas ini", "siapa yang lebih junior di kelas", "siapa yang sudah paling muda",
-        "siapa yang punya usia termuda di kelas ini", "siapa yang usianya paling rendah", "siapa yang paling junior di semester ini", "siapa yang lebih muda di kelas", "siapa yang paling muda di seluruh kelas",
-        "siapa yang usia termudanya paling rendah", "siapa yang lebih muda di antara semua siswa", "siapa yang usia termuda di semester ini", "siapa yang paling junior dalam kelas ini", "siapa yang memiliki usia termuda di semester ini",
-        "siapa yang usia termuda di antara semua siswa", "siapa yang memiliki usia paling muda di semester ini", "siapa yang paling junior di antara teman-teman", "siapa yang paling muda dibandingkan teman-temannya", "siapa yang usianya paling rendah di kelas",
-        "siapa yang memiliki usia termuda di antara teman-temannya", "siapa yang paling muda dalam kelas", "siapa yang paling junior dalam semester ini", "siapa yang memiliki usia termuda di antara seluruh kelas"
+        "how many male students are there", "how many male students",
+        "number of male students", "how many men are in the dataset",
+        "how many boys are there", "count of male students",
+        "how many male students in total", "how many men are there",
+        "how many male", "total number of male students",
+        "how many students are male", "what is the number of male students",
+        "how many boys are in the data", "tell me the number of male students",
+        "how many male students in the dataset", "how many men in the class",
+        "count of men", "how many boys in total",
+        "male student count", "what is the count of male students",
+        "how many boys are enrolled", "number of men in the dataset",
+        "how many male students are enrolled", "men count",
+        "how many boys in the dataset"
       ],
-      "responses": ["Siswa termuda adalah: {email} dengan usia {value}."]
+      "responses": [
+        "Number of male students: {value}."
+      ]
     },
 
     {
-      "tag": "kuis_tertinggi",
+      "tag": "age_average",
       "patterns": [
-        "kuis nilai tertinggi", "kuis tertinggi", "nilai kuis paling besar", "nilai kuis paling bagus",
-        "nilai kuis terbagus", "nilai kuis yang paling tinggi", "siapa yang punya nilai kuis paling tinggi",
-        "siswa yang punya nilai tertinggi di kelas ini", "siapa yang punya sih nilai kuis paling bagus",
-        "Siapa yang mendapat nilai kuis tertinggi?",
-        "Nilai kuis paling tinggi siapa?",
-        "Skor kuis tertinggi siapa?",
-        "Siapa top scorer kuis?",
-        "Kuis tertinggi diperoleh siapa?",
-        "Tunjukkan siswa dengan nilai kuis paling tinggi",
-        "Nilai tertinggi di kuis siapa?",
-        "Siapa yang paling bagus nilai kuisnya?",
-        "Siapa yang nilainya paling tinggi di kuis?",
-        "Siapa murid dengan skor kuis tertinggi?",
-        "Nilai tertinggi dari kuis didapat siapa?",
-        "Kuis siapa yang nilainya paling bagus?",
-        "Sebutkan yang dapat nilai kuis tertinggi",
-        "Siapa yang mencetak nilai tertinggi di kuis?",
-        "Tolong tampilkan siswa dengan nilai kuis tertinggi",
-        "Siapa yang nilai kuisnya tertinggi?", "Siapa nilai kuis tertingginya?"
+        "what is the average age of students", "average age of students",
+        "what is the average student age", "how old is the average student",
+        "average age", "mean age of students", "what is the average age",
+        "average age of all students", "what is the typical student age",
+        "average student age", "mean student age", "what is the mean age",
+        "what is the average age of the students", "how old are students on average",
+        "typical age of students", "mean age", "average age of the class",
+        "what is the typical age", "age on average",
+        "on average how old are the students", "average age in the dataset",
+        "what is the mean age of the students", "how old is the typical student",
+        "can you tell me the average age", "tell me the average age",
+        "what is the typical age of students"
       ],
-      "responses": ["Siswa dengan nilai kuis tertinggi adalah: {email} dengan skor kuis {value}."]
-    },
-    
-    {
-      "tag": "kuis_terendah",
-      "patterns": [
-        "Siapa yang nilai kuisnya paling rendah?", "Nilai kuis terkecil siapa?", "Siapa yang dapat kuis terendah?", "Kuis paling rendah siapa?", "Siapa yang skornya terendah di kuis?",
-        "Siapa nilai kuisnya jelek banget?", "Siapa yang nilai kuisnya kecil?", "Nilai kuis siapa yang paling rendah?", "Kuis siapa yang paling buruk?", "Siapa yang hancur di kuis?",
-        "Siapa ranking bawah di kuis?", "Siapa dengan skor kuis terendah?", "Nilai kuis terkecil punya siapa?", "Siapa yang gagal di kuis?", "Siapa yang kuisnya paling parah?",
-        "Siapa dapat nilai kuis terkecil?", "Siapa yang kuisnya paling jelek?", "Skor kuis siapa yang paling kecil?", "Siapa yang dapet kuis paling rendah?", "Siapa yang di bawah di kuis?",
-        "Kuis siapa nilainya paling rendah?", "Siapa yang nilainya anjlok di kuis?", "Skor terendah kuis siapa?", "Siapa yang nilai kuisnya paling rendah di kelas?", "Siapa yang kuisnya kacau banget?",
-        "Nilai kuis siapa paling bawah?", "Siapa punya kuis dengan nilai terkecil?", "Siapa yang dapat skor kuis paling rendah?", "Siapa yang kuisnya kurang bagus banget?", "Siapa yang sering gagal kuis?",
-        "Tunjukkan yang nilai kuisnya paling rendah", "Siapa yang paling jelek saat kuis?", "Siapa yang hasil kuisnya rendah banget?", "Siapa yang buruk di kuis?", "Siapa siswa dengan kuis terendah?",
-        "Siapa yang kuisnya paling gak bagus?", "Siapa nilai kuisnya gak nyampe?", "Siapa yang kuisnya jauh di bawah?",         "Nilai kuis siapa paling jatuh?", "Siapa dengan nilai kuis paling kecil?",
-        "Siapa yang nilai kuisnya terendah?", "Siapa nilai kuis terendahnya?"
-      ],
-      "responses": ["Siswa dengan nilai kuis terendah adalah: {email} dengan skor kuis {value}."]
+      "responses": [
+        "Average student age: {value}."
+      ]
     },
 
     {
-      "tag": "kuis_rata_rata",
+      "tag": "age_oldest",
       "patterns": [
-        "Berapa rata-rata nilai kuis?",
-        "Nilai kuis rata-rata berapa?",
-        "Rata-rata kuis siswa?",
-        "Tunjukkan rata-rata nilai kuis",
-        "Nilai kuis keseluruhan rata-rata berapa?",
-        "Rata-rata skor kuis berapa?",
-        "Skor rata-rata dari kuis?",
-        "Saya ingin tahu rata-rata nilai kuis siswa",
-        "Bisa sebutkan nilai kuis rata-rata?",
-        "Nilai kuis umumnya berapa?",
-        "Berapa nilai rata-rata untuk kuis?",
-        "Tolong tampilkan rata-rata skor kuis",
-        "Kira-kira berapa nilai rata-rata kuis?",
-        "Berapa nilai tengah dari kuis?",
-        "Apakah kamu tahu rata-rata kuis siswa?",
-        "Rata rata nilai kuis?", "Berapa nilai rata rata kuis?"
+        "who is the oldest student", "oldest student",
+        "who has the highest age", "which student is the oldest",
+        "who is the most senior", "who is the oldest in the class",
+        "which student has the maximum age", "oldest student is who",
+        "who is the most senior student", "who has the oldest age",
+        "which student is the oldest in the class", "who is older than everyone else",
+        "tell me the oldest student", "who has the highest age in the class",
+        "who is the oldest one", "who is the most mature",
+        "the most senior student", "who has the biggest age",
+        "oldest person in the dataset", "who is older than the rest",
+        "which student is the most senior", "who is the eldest",
+        "eldest student", "who is the eldest student"
       ],
-      "responses": ["Rata-rata nilai kuis adalah {value}"]
+      "responses": [
+        "The oldest student is: {email}."
+      ]
     },
 
     {
-      "tag": "tugas_terendah",
-       "patterns": [
-          "siapa yang mendapatkan nilai tugas terendah", "tugas terendah siapa", "siapa yang nilai tugasnya paling rendah", "nilai tugas terendah siapa", "siapa yang paling buruk nilai tugasnya",
-          "siapa yang dapat nilai tugas terendah", "siapa yang punya nilai tugas terendah", "nilai tugas siapa yang paling rendah", "siapa yang tugasnya paling rendah", "siapa yang mendapat nilai tugas paling rendah",
-          "siapa yang punya nilai tugas terendah di kelas", "siapa yang dapat nilai tugas terendah di kelas", "siapa yang tugasnya paling buruk", "siapa yang tugasnya paling rendah di kelas", "siapa yang punya tugas terendah",
-          "siapa yang mendapatkan nilai tugas terendah di semester ini", "siapa yang tugasnya paling jelek", "siapa yang mendapat nilai tugas terendah di semester ini", "siapa yang paling buruk mengerjakan tugas", "siapa yang tugasnya paling buruk di semester ini",
-          "siapa yang nilai tugasnya paling rendah di semester ini", "siapa yang paling jarang dapat nilai tugas tinggi", "siapa yang tugasnya paling rendah di semester ini", "siapa yang nilai tugasnya terendah di kelas", "siapa yang tugasnya paling jelek di kelas",
-          "siapa yang nilai tugasnya paling buruk", "siapa yang tugasnya paling jelek di semester ini", "siapa yang mendapat tugas terendah", "siapa yang punya nilai tugas terendah di semester ini", "siapa yang paling rendah dalam mengerjakan tugas",
-          "siapa yang tugasnya paling buruk di semester ini", "siapa yang paling tidak konsisten dalam mengerjakan tugas", "siapa yang tugasnya paling buruk di kelas ini", "siapa yang nilai tugasnya paling rendah di kelas ini", "siapa yang tugasnya paling kurang",
-          "siapa yang tugasnya paling tidak memuaskan", "siapa yang tugasnya paling tidak bagus", "siapa yang nilai tugasnya paling rendah di semester ini", "siapa yang paling jarang mendapat nilai tugas tinggi"
-        ],
-      "responses": ["Siswa dengan nilai tugas terendah adalah: {email} dengan skor tugas {value}."]
-    },
-    
-    {
-      "tag": "tugas_tertinggi",
+      "tag": "age_youngest",
       "patterns": [
-        "siapa yang mendapatkan nilai tugas tertinggi", "tugas tertinggi siapa", "siapa yang paling tinggi nilai tugasnya", "nilai tugas tertinggi siapa", "siapa yang nilai tugasnya paling bagus",
-        "siapa yang dapat tugas terbaik", "siapa yang punya nilai tugas tertinggi", "nilai tugas terbaik siapa", "siapa yang paling hebat dalam tugas", "siapa yang dapat nilai tugas paling tinggi",
-        "siapa yang tugasnya paling bagus", "siapa yang dapat tugas terbaik di kelas", "siapa yang punya tugas terbaik", "nilai tugas siapa yang paling tinggi", "siapa yang paling sempurna nilai tugasnya",
-        "siapa yang punya nilai tugas terbaik", "siapa yang mendapatkan nilai tugas terbaik di kelas", "siapa yang tugasnya paling baik", "siapa yang mendapatkan nilai tugas terbaik di semester ini", "siapa yang paling rajin mengerjakan tugas",
-        "siapa yang tugasnya paling tinggi di semester ini", "siapa yang mendapatkan nilai tugas paling sempurna", "siapa yang tugasnya paling sempurna", "siapa yang punya nilai tugas tertinggi di kelas ini", "siapa yang mendapat nilai tugas terbaik di semester ini",
-        "siapa yang punya tugas paling sempurna", "siapa yang nilai tugasnya paling tinggi di kelas ini", "siapa yang paling bagus dalam mengerjakan tugas", "siapa yang nilai tugasnya terbaik", "siapa yang paling hebat mengerjakan tugas",
-        "siapa yang punya nilai tugas tertinggi di semester ini", "siapa yang paling sering mendapat nilai tugas tinggi", "siapa yang tugasnya paling tinggi di kelas ini", "siapa yang tugasnya paling bagus di semester ini", "siapa yang nilai tugasnya terbaik di semester ini",
-        "siapa yang tugasnya paling bagus di kelas ini", "siapa yang paling konsisten mendapatkan nilai tugas tinggi", "siapa yang tugasnya paling memuaskan", "siapa yang paling sukses dalam mengerjakan tugas"
+        "who is the youngest student", "youngest student",
+        "who has the lowest age", "which student is the youngest",
+        "who is the most junior", "who is the youngest in the class",
+        "which student has the minimum age", "youngest student is who",
+        "who is the most junior student", "who has the youngest age",
+        "which student is the youngest in the class", "who is younger than everyone else",
+        "tell me the youngest student", "who has the lowest age in the class",
+        "who is the youngest one", "who is the least old",
+        "the most junior student", "who has the smallest age",
+        "youngest person in the dataset", "who is younger than the rest",
+        "which student is the most junior", "who is the youngest among all",
+        "the youngest of the class", "who is the most youthful"
       ],
-      "responses": ["Siswa dengan nilai tugas tertinggi adalah: {email} dengan skor tugas {value}."]
+      "responses": [
+        "The youngest student is: {email}."
+      ]
     },
 
     {
-      "tag": "partisipasi_tertinggi",
+      "tag": "quiz_highest",
       "patterns": [
-        "siapa yang partisipasinya tertinggi", "siapa yang punya partisipasi tertinggi", "siapa yang keaktifannya tertinggi", "siapa dengan keaktifan tertinggi", "siapa dengan partisipasi tertinggi",
-        "siapa yang memiliki tingkat partisipasi tertinggi", "siapa yang memiliki keaktifan tertinggi", "siapa yang partisipasinya paling tinggi", "siapa yang keaktifannya paling tinggi", "siapa yang kontribusinya paling tinggi",
-        "siapa yang aktivitasnya paling tinggi", "siapa yang paling tinggi partisipasinya", "siapa yang paling tinggi keaktifannya", "siapa yang kontribusi kelasnya paling tinggi", "siapa yang tingkat partisipasinya paling tinggi",
-        "siapa dengan kontribusi tertinggi", "siapa yang menunjukkan partisipasi paling tinggi", "siapa yang menunjukkan keaktifan paling tinggi", "siapa yang partisipasi kelasnya tertinggi", "siapa yang keaktifan di kelasnya tertinggi",
-        "siapa yang kontribusi keaktifan paling tinggi", "siapa yang interaksinya paling tinggi", "siapa yang keterlibatannya paling tinggi", "siapa yang paling aktif di kelas", "siapa yang partisipasinya sangat tinggi",
-        "siapa yang paling sering aktif", "siapa yang paling sering berpartisipasi", "siapa yang partisipasi kelasnya paling tinggi", "siapa yang paling menunjukkan keaktifan", "siapa yang aktifnya paling tinggi",
-        "siapa yang paling sering terlibat di kelas", "siapa yang menunjukkan keaktifan tertinggi", "siapa yang menunjukkan partisipasi tertinggi", "siapa yang aktivitas kelasnya paling tinggi", "siapa yang sangat tinggi keaktifannya",
-        "siapa yang sangat tinggi partisipasinya", "siapa yang memiliki kontribusi tertinggi", "siapa yang paling banyak berpartisipasi", "siapa yang kontribusi partisipasinya paling tinggi", "siapa yang partisipasi akademiknya paling tinggi"
+        "who has the highest quiz score", "who got the highest quiz score",
+        "highest quiz score", "which student has the highest quiz score",
+        "who scored highest on quizzes", "best quiz score",
+        "who has the best quiz average", "quiz highest score",
+        "who is the top scorer in quizzes", "who has the maximum quiz score",
+        "who topped the quizzes", "which student has the best quiz score",
+        "who performed best in quizzes", "highest quiz average",
+        "who has the highest quiz average", "who got the best quiz results",
+        "top quiz scorer", "who aced the quizzes",
+        "who has the greatest quiz score", "which student topped the quizzes",
+        "who is the quiz champion", "best quiz performance",
+        "who has the top quiz score", "student with the highest quiz marks",
+        "who scored the most in quizzes"
       ],
-      "responses": ["Siswa dengan partisipasi tertinggi adalah: {email} dengan skor partisipasi {value}."]
-    },
-    
-    {
-      "tag": "partisipasi_terendah",
-      "patterns": [
-        "siapa yang partisipasinya terendah", "siapa yang punya partisipasi terendah", "siapa yang keaktifannya terendah", "siapa dengan keaktifan terendah", "siapa dengan partisipasi terendah",
-        "siapa yang memiliki tingkat partisipasi terendah", "siapa yang memiliki keaktifan terendah", "siapa yang partisipasinya paling rendah", "siapa yang keaktifannya paling rendah", "siapa yang kontribusinya paling rendah",
-        "siapa yang aktivitasnya paling rendah", "siapa yang paling rendah partisipasinya", "siapa yang paling rendah keaktifannya", "siapa yang kontribusi kelasnya paling rendah", "siapa yang tingkat partisipasinya paling rendah",
-        "siapa dengan kontribusi terendah", "siapa yang menunjukkan partisipasi paling rendah", "siapa yang menunjukkan keaktifan paling rendah", "siapa yang partisipasi kelasnya terendah", "siapa yang keaktifan di kelasnya terendah",
-        "siapa yang kontribusi keaktifan paling rendah", "siapa yang interaksinya paling rendah", "siapa yang keterlibatannya paling rendah", "siapa yang jarang aktif dan partisipasinya terendah", "siapa yang partisipasinya sangat rendah",
-        "siapa yang paling tidak aktif", "siapa yang paling jarang aktif", "siapa yang paling jarang berpartisipasi", "siapa yang partisipasi kelasnya paling rendah", "siapa yang paling tidak menunjukkan keaktifan",
-        "siapa yang aktifnya paling rendah", "siapa yang paling jarang terlibat di kelas", "siapa yang menunjukkan keaktifan terendah", "siapa yang menunjukkan partisipasi terendah", "siapa yang aktivitas kelasnya paling rendah",
-        "siapa yang sangat rendah keaktifannya", "siapa yang sangat rendah partisipasinya", "siapa yang memiliki kontribusi terendah", "siapa yang paling sedikit berpartisipasi", "siapa yang kontribusi partisipasinya paling rendah"
-      ],
-      "responses": ["Siswa dengan partisipasi terendah adalah: {email} dengan skor partisipasi {value}."]
+      "responses": [
+        "The student with the highest quiz score is: {email} with a quiz score of {value}."
+      ]
     },
 
     {
-      "tag": "partisipasi_rata_rata",
+      "tag": "quiz_lowest",
       "patterns": [
-        "berapa rata-rata partisipasi siswa", "rata-rata keaktifan kelas berapa", "berapa nilai partisipasi rata-rata", "berapa rata-rata keaktifan di kelas", "berapa rata-rata anak-anak ikut diskusi",
-        "rata-rata partisipasi di kelas berapa", "berapa angka partisipasi rata-rata", "berapa rata-rata anak aktif", "seberapa aktif rata-rata siswa", "berapa persen keaktifan siswa",
-        "berapa rata-rata keikutsertaan", "berapa partisipasi kelas secara rata-rata", "berapa nilai keaktifan rata-rata", "partisipasi siswa rata-ratanya gimana", "berapa partisipasi rata-rata kelas ini",
-        "rata-rata kontribusi siswa berapa", "berapa sih partisipasi rata-rata", "seberapa tinggi partisipasi siswa secara umum", "berapa keaktifan rata-rata anak-anak", "berapa rata-rata aktifnya siswa",
-        "berapa rata-rata anak yang aktif", "rata-rata anak aktif gak sih", "berapa tingkat partisipasi rata-rata", "berapa nilai kontribusi rata-rata", "berapa angka rata-rata partisipasi",
-        "rata-rata keterlibatan siswa gimana", "berapa skor keaktifan rata-rata", "rata-rata siswa berpartisipasi seberapa", "berapa angka kontribusi rata-rata", "berapa nilai rata-rata keterlibatan",
-        "rata-rata interaksi siswa berapa", "berapa rata-rata keterlibatan dalam kelas", "berapa nilai rata-rata interaksi", "berapa rata-rata respon dari siswa", "berapa kontribusi siswa secara rata-rata",
-        "rata-rata keaktifan murid berapa", "berapa nilai rata-rata kontribusi", "berapa persen partisipasi rata-rata", "berapa rata-rata anak berkontribusi", "seberapa aktif kelas ini rata-rata",
-        "Rata rata partisipasi?", "Berapa rata rata partisipasi?"
+        "who has the lowest quiz score", "who got the lowest quiz score",
+        "lowest quiz score", "which student has the lowest quiz score",
+        "who scored lowest on quizzes", "worst quiz score",
+        "who has the worst quiz average", "quiz lowest score",
+        "who is the lowest scorer in quizzes", "who has the minimum quiz score",
+        "who failed the quizzes", "which student has the worst quiz score",
+        "who performed worst in quizzes", "lowest quiz average",
+        "who has the lowest quiz average", "who got the worst quiz results",
+        "worst quiz scorer", "who flopped the quizzes",
+        "who has the smallest quiz score", "which student got the lowest quiz marks",
+        "who has the poorest quiz score", "worst quiz performance",
+        "student with the lowest quiz marks", "who scored the least in quizzes"
       ],
-      "responses": ["Rata-rata partisipasi siswa adalah: {value}."]
+      "responses": [
+        "The student with the lowest quiz score is: {email} with a quiz score of {value}."
+      ]
     },
 
     {
-      "tag": "grade_jumlah",
+      "tag": "quiz_average",
       "patterns": [
-        "Berapa siswa yang dapat nilai A", "Berapa siswa yang dapat B", "Berapa siswa yang dapat C", "Berapa siswa yang dapat D", "Berapa siswa yang dapat F",
-        "Jumlah yang nilainya A", "Jumlah yang nilainya B", "Jumlah yang nilainya C", "Jumlah yang nilainya D", "Jumlah yang nilainya F",
-        "Nilai A didapat berapa orang", "Nilai B didapat berapa orang", "Nilai C didapat berapa orang", "Nilai D didapat berapa orang", "Nilai F didapat berapa orang",
-        "Yang dapat A ada berapa", "Yang dapat B ada berapa", "Yang dapat C ada berapa", "Yang dapat D ada berapa", "Yang dapat F ada berapa",
-        "Ada berapa siswa yang nilainya A", "Ada berapa siswa yang nilainya B", "Ada berapa siswa yang nilainya C", "Ada berapa siswa yang nilainya D", "Ada berapa siswa yang nilainya F",
-        "Siapa saja yang dapat A (jumlahnya)", "Siapa yang nilainya B (berapa orang)", "Berapa yang lulus dengan A", "Berapa siswa dapat B tahun ini", "Berapa anak yang dapat C",
-        "Bisa info jumlah siswa nilai A", "Bisa info jumlah siswa nilai B", "Bisa info jumlah siswa nilai C", "Bisa info jumlah siswa nilai D", "Bisa info jumlah siswa nilai F",
-        "Tolong tampilkan jumlah nilai A", "Tolong tampilkan jumlah nilai B", "Tolong tampilkan jumlah nilai C", "Tolong tampilkan jumlah nilai D", "Tolong tampilkan jumlah nilai F"
+        "what is the average quiz score", "average quiz score",
+        "average of quiz scores", "what is the mean quiz score",
+        "average quiz grade", "average score for quizzes",
+        "what is the typical quiz score", "mean quiz score",
+        "what is the average quiz grade", "average quiz",
+        "what is the average of all quiz scores",
+        "how well do students do on quizzes on average",
+        "what is the average quiz score of students",
+        "mean quiz grade", "average quiz marks",
+        "typical quiz score", "quiz scores on average",
+        "what is the typical quiz grade", "average performance in quizzes",
+        "on average what is the quiz score"
       ],
-      "responses": ["Jumlah siswa yang mendapatkan nilai/grade {grade} adalah {value}"]
-    },
-    {
-      "tag": "kehadiran_terendah",
-      "patterns": [
-        "siapa yang kehadirannya paling rendah", "kehadiran paling rendah siapa", "siapa yang punya kehadiran terendah", "kehadiran terendah siapa", "siapa yang absen paling banyak",
-        "siapa yang kehadiran terendah di kelas", "kehadiran terendah di kelas siapa", "siapa yang paling jarang hadir", "siapa yang kehadirannya paling sedikit", "siswa dengan kehadiran terendah",
-        "siapa yang hadir paling sedikit", "siapa yang absen paling sering", "siapa yang kehadirannya paling kecil", "kehadiran paling rendah di kelas siapa", "siapa yang paling jarang masuk",
-        "siapa yang paling sering absen", "siapa yang kehadirannya paling minim", "siapa yang punya kehadiran paling buruk", "siapa yang jarang masuk kelas", "kehadiran siapa paling sedikit",
-        "siapa yang hadir paling jarang", "siapa yang kehadirannya paling sedikit di semester ini", "siapa yang sering bolos", "siapa yang hadir paling sedikit di kelas ini", "siapa yang sering absen",
-        "siapa yang kehadirannya paling sedikit semester ini", "siswa yang kehadirannya paling rendah", "siapa yang kehadirannya paling tidak bagus", "siapa yang sering terlambat", "siapa yang bolos paling banyak",
-        "kehadiran siapa yang paling rendah semester ini", "siapa yang kehadirannya paling buruk di kelas", "siapa yang paling jarang hadir di kelas", "siapa yang sering tidak hadir", "kehadiran terendah di kelas siapa",
-        "siapa yang paling jarang datang", "kehadiran yang paling buruk siapa", "siapa yang paling sering tidak hadir", "siapa yang bolos paling sering"
-      ],
-      "responses": ["Siswa dengan kehadiran terendah adalah: {email} dengan kehadiran {value}%."]
+      "responses": [
+        "Average quiz score: {value}."
+      ]
     },
 
     {
-      "tag": "kehadiran_tertinggi",
+      "tag": "assignment_lowest",
       "patterns": [
-        "siapa yang kehadirannya paling tinggi", "kehadiran paling tinggi siapa", "siapa yang punya kehadiran tertinggi", "kehadiran tertinggi siapa", "siapa yang paling sering hadir",
-        "siapa yang kehadiran tertinggi di kelas", "kehadiran tertinggi di kelas siapa", "siapa yang paling rajin hadir", "siapa yang kehadirannya paling banyak", "siswa dengan kehadiran tertinggi",
-        "siapa yang hadir paling sering", "siapa yang kehadirannya paling besar", "siapa yang kehadirannya paling maksimal", "kehadiran paling tinggi di kelas siapa", "siapa yang paling konsisten hadir",
-        "siapa yang hadir paling banyak", "siapa yang kehadirannya paling sempurna", "siapa yang punya kehadiran terbaik", "siapa yang paling rajin datang", "kehadiran siapa paling banyak",
-        "siapa yang hadir paling sering di semester ini", "siapa yang kehadirannya paling konsisten", "siapa yang kehadirannya paling bagus", "siapa yang hadir paling banyak di kelas ini", "siapa yang paling sering hadir di kelas",
-        "siapa yang kehadirannya paling baik", "siapa yang hadir hampir setiap hari", "siapa yang kehadirannya hampir sempurna", "siapa yang jarang absen", "siapa yang hadir paling rutin",
-        "kehadiran siapa yang paling tinggi semester ini", "siapa yang kehadirannya paling baik di kelas", "siapa yang hadir paling rajin", "siapa yang kehadirannya hampir tanpa absen", "siapa yang hadir paling sering di semester ini",
-        "siapa yang kehadirannya paling lengkap", "siapa yang paling setia hadir", "kehadiran tertinggi di kelas siapa", "siapa yang hadir paling sempurna"
+        "who has the lowest assignment score", "who got the lowest assignment score",
+        "lowest assignment score", "which student has the lowest assignment score",
+        "who has the worst assignment average", "who has the lowest assignment average",
+        "assignment lowest score", "who has the minimum assignment score",
+        "who performed worst in assignments", "which student has the worst assignment score",
+        "who has the lowest homework average", "who has the lowest assignment grades",
+        "lowest assignment average", "who did the worst on assignments",
+        "who has the lowest score on assignments", "who got the worst assignment results",
+        "worst assignment performance", "who has the poorest assignment score",
+        "which student did worst in homework", "who got the lowest homework grade",
+        "student with the lowest assignment marks", "who scored least in assignments",
+        "who has the smallest assignment score"
       ],
-      "responses": ["Kehadiran tertinggi adalah {value}%, oleh {email}."]
-    },
-    
-    {
-      "tag": "kehadiran_rata_rata",
-      "patterns": [
-        "Berapa rata-rata kehadiran?", "Rata-rata hadir berapa?", "Kehadiran rata-rata?", "Berapa persen kehadiran?", "Rata kehadiran siswa?",
-        "Tunjukkan rata-rata kehadiran", "Presentase hadir rata-rata?", "Rata-rata kehadiran siswa?", "Kehadiran average berapa?", "Berapa average hadir?",
-        "Mean kehadiran berapa?", "Rata-rata absen siswa?", "Berapa presentase rata-rata hadir?", "Hadir rata-rata berapa?", "Berapa mean dari hadir?",
-        "Berapa rata-rata presentase hadir?", "Rata-rata persen kehadiran?", "Kehadiran rata-rata siswa berapa?", "Berapa rata absen?", "Berapa rata-rata siswa masuk?"
-      ],
-      "responses": ["Rata-rata kehadiran siswa adalah {value}%."]
+      "responses": [
+        "The student with the lowest assignment score is: {email} with an assignment score of {value}."
+      ]
     },
 
     {
-      "tag": "persentase_lulus",
+      "tag": "assignment_highest",
       "patterns": [
-        "berapa persen yang lulus", "berapa banyak yang lulus", "berapa % yang lulus", "berapa persentase kelulusan", "berapa tingkat kelulusan",
-        "berapa proporsi siswa yang lulus", "berapa jumlah kelulusan", "berapa rasio kelulusan", "berapa persen siswa lulus", "berapa banyak siswa lulus",
-        "berapa persen yang berhasil lulus", "berapa persen yang tidak gagal", "berapa tingkat keberhasilan", "berapa persen yang lewat", "berapa banyak yang lewat",
-        "berapa siswa lulus", "berapa yang tidak gagal", "berapa persen yang lolos", "berapa persen kelulusan siswa", "berapa banyak kelulusan terjadi",
-        "berapa persen keberhasilan siswa", "berapa persen nilai lulus", "berapa yang nilainya cukup untuk lulus", "berapa yang memenuhi syarat lulus", "berapa siswa yang berhasil",
-        "berapa persen yang capai nilai lulus", "berapa siswa dapat nilai lulus", "berapa persentase siswa berhasil", "berapa persen murid lulus", "berapa persen mahasiswa lulus",
-        "berapa siswa yang lulus ujian", "berapa persen kelulusan ujian", "berapa yang lolos ujian", "berapa tingkat keberhasilan ujian", "berapa persen peserta lulus",
-        "berapa persen yang berhasil lulus semua mata kuliah", "berapa siswa yang tidak remedial", "berapa banyak yang lulus tanpa remedial", "berapa persen lulus penuh", "berapa lulus dengan nilai cukup",
-        "Berapa yang lulus?", "Berapa persen lulus?", "Tingkat kelulusan berapa?"
+        "who has the highest assignment score", "who got the highest assignment score",
+        "highest assignment score", "which student has the highest assignment score",
+        "who has the best assignment average", "who has the highest assignment average",
+        "assignment highest score", "who has the maximum assignment score",
+        "who performed best in assignments", "which student has the best assignment score",
+        "who has the highest homework average", "who has the highest assignment grades",
+        "highest assignment average", "who did the best on assignments",
+        "who has the highest score on assignments", "who got the best assignment results",
+        "best assignment performance", "who has the greatest assignment score",
+        "which student did best in homework", "who got the highest homework grade",
+        "student with the highest assignment marks", "who scored most in assignments",
+        "who has the largest assignment score"
       ],
-      "responses": ["Persentase siswa yang lulus adalah: {value}%."]
+      "responses": [
+        "The student with the highest assignment score is: {email} with an assignment score of {value}."
+      ]
     },
 
     {
-      "tag": "tugas_rata_rata",
+      "tag": "participation_highest",
       "patterns": [
-        "Berapa rata-rata nilai tugas?", "Rata-rata assignments berapa?", "Tugas rata-rata berapa?", "Nilai tugas rata-rata?", "Rata tugasnya berapa?",
-        "Tunjukkan rata-rata tugas", "Berapa nilai rata-rata tugas?", "Assignments rata-rata?", "Berapa average tugas?", "Tugas average-nya berapa?",
-        "Berapa skor rata-rata tugas?", "Rata-rata skor assignment?", "Rata tugas siswa?", "Nilai rata-rata tugas siswa?", "Rata-rata nilai assignments?",
-        "Average nilai tugas?", "Skor assignments rata-rata?", "Berapa tugas average?", "Assignments mean berapa?", "Berapa mean dari tugas?",
-        "Rata rata nilai tugas?", "Berapa nilai rata rata tugas?"
+        "who has the highest participation score", "who has the highest participation",
+        "which student is the most active", "who is the most active student",
+        "highest participation score", "who has the best participation",
+        "who participates the most", "who has the highest class participation",
+        "most active student in class", "who has the maximum participation score",
+        "who shows the highest engagement", "which student participates the most",
+        "who has the highest involvement", "who is the most engaged student",
+        "who is the most involved student", "who has the greatest participation",
+        "top participation score", "who contributes the most",
+        "who is the most participative", "best participation score",
+        "which student is the most engaged", "who is the most active in class"
       ],
-      "responses": ["Rata-rata nilai assignments adalah {value}."]
-    },
-    {
-      "tag": "nilai_midterm_tertinggi",
-      "patterns": [
-        "Siapa yang nilai midterm-nya paling tinggi?", "Nilai midterm tertinggi siapa?", "Siapa yang dapat nilai UTS tertinggi?", "UTS paling tinggi siapa?", "Siapa yang skornya paling tinggi di midterm?",
-        "Siapa nilai UTS-nya paling besar?", "Siapa yang terbaik di UTS?", "Skor midterm tertinggi siapa?", "Siapa nilai midterm-nya paling bagus?", "Siapa yang ranking atas di midterm?",
-        "Nilai UTS paling besar siapa?", "Siapa dengan skor UTS tertinggi?", "Siapa peringkat pertama di UTS?", "Siapa yang unggul di midterm?", "Siapa yang dapet nilai tertinggi di UTS?",
-        "Siapa nilai UTS-nya tinggi banget?", "Siapa ranking atas UTS?", "Midterm siapa paling bagus?", "Nilai tertinggi untuk midterm siapa?", "Siapa paling unggul di UTS?",
-        "Siapa jago UTS?", "Siapa yang nilainya paling oke di midterm?", "UTS siapa yang paling tinggi?", "Siapa top scorer midterm?", "Siapa yang skornya maksimal di UTS?",
-        "Nilai UTS tertinggi didapat siapa?", "Siapa yang dapet nilai midterm paling bagus?", "Siapa paling jago UTS-nya?", "Siapa yang dapat nilai UTS sempurna?", "Nilai UTS sempurna siapa?",
-        "Siapa yang gak salah di UTS?", "UTS siapa paling sempurna?", "Siapa top ranking midterm?", "Siapa dapat nilai paling tinggi di UTS?", "Nilai tertinggi midterm siswa siapa?",
-        "Siapa paling tinggi nilainya di UTS?", "Siapa murid dengan UTS tertinggi?", "Siapa yang nilainya mantap di midterm?",         "Nilai midterm terbaik siapa?", "Siapa peraih nilai UTS tertinggi?",
-        "Siapa yang nilai midtermnya tertinggi?", "Siapa nilai midterm tertingginya?"
-      ],
-      "responses": ["Nilai midterm tertinggi adalah {value}, diperoleh oleh {email}."]
+      "responses": [
+        "The student with the highest participation score is: {email} with a participation score of {value}."
+      ]
     },
 
     {
-      "tag": "nilai_midterm_terendah",
+      "tag": "participation_lowest",
       "patterns": [
-        "siapa yang dapat uts terendah", "nilai uts terendah siapa", "siapa yang paling rendah nilainya di uts", "siapa yang nilainya jelek di uts", "siapa nilai paling kecil uts",
-        "siapa yang performanya paling buruk di uts", "siapa yang paling turun nilainya di uts", "siapa yang gagal di uts", "siapa yang paling jelek nilainya di uts", "siapa yang dapet skor terendah uts",
-        "siapa nilai uts paling kecil", "siapa yang paling rendah skornya di uts", "siapa yang nilainya buruk di uts", "nilai uts paling jelek siapa", "siapa yang paling tidak bagus di uts",
-        "siapa yang dapet skor rendah di uts", "siapa yang nilai utsnya parah", "siapa yang nilai utsnya paling rendah", "siapa ranking bawah uts", "siapa yang hasil utsnya paling rendah",
-        "siapa yang nilainya rendah banget di midterm", "siapa yang posisi bawah di midterm", "siapa yang kesulitan di midterm", "siapa yang gagal total di midterm", "siapa nilai midterm paling mengecewakan",
-        "siapa yang dapet nilai midterm paling kecil", "siapa yang paling jelek performanya di midterm", "siapa nilai midtermnya hancur", "siapa nilai midtermnya paling rendah banget", "siapa peringkat akhir midterm",
-        "siapa yang underperform di midterm", "siapa yang nilai midtermnya paling jeblok", "siapa nilai midtermnya anjlok", "siapa yang paling payah di midterm", "siapa yang tidak lulus midterm",
-        "siapa dengan nilai midterm paling rendah", "siapa skor midtermnya rendah banget", "nilai midterm terburuk siapa", "siapa yang gagal banget di midterm", "siapa nilai midtermnya zonk",
-        "nilai uts terendah", "nilai uts paling rendah", "nilai midterm terendah", "Nilai Midterm Terendah",
-        "Siapa yang nilai midtermnya terendah?", "Siapa nilai midterm terendahnya?"
+        "who has the lowest participation score", "who has the lowest participation",
+        "which student is the least active", "who is the least active student",
+        "lowest participation score", "who has the worst participation",
+        "who participates the least", "who has the lowest class participation",
+        "least active student in class", "who has the minimum participation score",
+        "who shows the lowest engagement", "which student participates the least",
+        "who has the lowest involvement", "who is the least engaged student",
+        "who is the least involved student", "who has the smallest participation",
+        "lowest participation score", "who contributes the least",
+        "who is the least participative", "worst participation score",
+        "which student is the least engaged", "who is the least active in class"
       ],
-      "responses": ["Nilai midterm terendah adalah {value}, diperoleh oleh {email}."]
+      "responses": [
+        "The student with the lowest participation score is: {email} with a participation score of {value}."
+      ]
     },
 
     {
-      "tag": "nilai_midterm_rata_rata",
+      "tag": "participation_average",
       "patterns": [
-       "berapa rata-rata nilai midterm", "berapa nilai rata-rata uts", "rata-rata midterm berapa", "rata-rata uts berapa", "berapa nilai tengah keseluruhan",
-        "berapa rerata nilai midterm", "berapa rerata nilai uts", "berapa nilai rata-rata ujian tengah", "nilai midterm rata-rata berapa", "nilai uts rata-rata berapa",
-        "rata-rata midterm kelas ini", "rata-rata uts kelas ini", "berapa overall nilai midterm", "berapa overall nilai uts", "berapa mean nilai midterm",
-        "berapa nilai mean uts", "berapa nilai rata rata mid", "nilai tengah semester rata-rata", "berapa nilai midterm rata", "berapa nilai uts rata",
-        "rata-rata ujian tengah semester", "nilai rata-rata uts berapa", "nilai rata-rata mid berapa", "berapa statistik rata-rata uts", "berapa statistik midterm",
-        "berapa average nilai uts", "berapa average nilai midterm", "nilai average uts berapa", "average midterm berapa", "average uts berapa",
-        "berapa total rata-rata midterm", "berapa total rata-rata uts", "berapa nilai tengah rata-rata", "berapa nilai rata-rata tes tengah", "nilai tengah keseluruhan berapa",
-        "berapa distribusi rata-rata uts", "berapa distribusi rata-rata mid", "berapa nilai normal uts", "berapa nilai normal midterm", "berapa nilai umum uts",
-        "Rata rata nilai midterm?", "Berapa nilai rata rata midterm?"
+        "what is the average participation score", "average participation score",
+        "average participation", "what is the mean participation score",
+        "average class participation", "average participation grade",
+        "what is the typical participation score", "mean participation score",
+        "what is the average participation", "average level of participation",
+        "what is the average participation grade",
+        "how much do students participate on average",
+        "average involvement score", "typical participation score",
+        "how active are students on average", "average engagement score",
+        "participation scores on average", "mean involvement score"
       ],
-      "responses": ["Nilai rata-rata midterm adalah {value}"]
+      "responses": [
+        "Average participation score: {value}."
+      ]
     },
 
     {
-      "tag": "nilai_final_terendah",
+      "tag": "grade_count",
       "patterns": [
-        "siapa nilai uas paling kecil", "nilai uas paling rendah", "nilai akhir paling rendah", "siapa yang dapat nilai final paling rendah", "final siapa yang paling kecil",
-        "nilai akhir siapa paling kecil", "siapa nilai uas terkecil", "nilai final terkecil siapa", "siapa yang dapat uas terendah", "nilai final paling kecil",
-        "siapa dapat nilai akhir terkecil", "siapa nilai final terendah", "siapa yang uas-nya paling kecil", "nilai final siswa terendah", "nilai paling rendah untuk uas",
-        "siapa yang dapat nilai akhir terendah", "nilai final paling rendah siapa",         "siapa yang dapet final paling kecil", "final score paling rendah siapa", "nilai akhir terkecil",
-        "Siapa yang nilai finalnya terendah?", "Siapa nilai final terendahnya?"
+        "how many students got grade A", "how many students got grade B",
+        "how many students got grade C", "how many students got grade D",
+        "how many students got grade F",
+        "number of students with grade A", "number of students with grade B",
+        "number of students with grade C", "number of students with grade D",
+        "number of students with grade F",
+        "how many students received an A", "how many students received a B",
+        "how many students received a C", "how many students received a D",
+        "how many students received an F",
+        "count of students with grade A", "count of students with grade B",
+        "how many students have an A", "how many students have a B",
+        "how many students have a C", "how many students have a D",
+        "how many students have an F",
+        "students with grade A", "students with grade B",
+        "students with grade C", "students with grade D",
+        "students with grade F",
+        "how many students got A", "how many students got B",
+        "how many students got C", "how many students got D",
+        "how many students got F",
+        "how many got an A", "how many got a B", "how many got a C",
+        "how many got a D", "how many got an F",
+        "count of students who got grade A", "number of students who got grade A",
+        "how many students earned an A", "how many students earned a B",
+        "how many students earned a C", "how many students earned a D",
+        "how many students earned an F",
+        "how many students with grade A", "how many students with grade B",
+        "how many students with grade C", "how many students with grade D",
+        "how many students with grade F"
       ],
-      "responses": ["Nilai finals/uas terendah adalah {value}, dimiliki oleh {email}."]
-    },
-    
-    {
-      "tag": "nilai_final_tertinggi",
-      "patterns": [
-        "siapa nilai uas paling tinggi", "nilai uas tertinggi", "nilai akhir paling tinggi", "siapa yang dapat nilai final paling tinggi", "final siapa yang paling tinggi",
-        "nilai akhir siapa paling besar", "siapa nilai uas terbesar", "nilai final terbesar siapa", "siapa yang dapat uas tertinggi", "nilai final paling tinggi",
-        "siapa dapat nilai akhir tertinggi", "siapa nilai final tertinggi", "siapa yang uas-nya paling tinggi", "nilai final siswa tertinggi", "nilai paling tinggi untuk uas",
-        "siapa yang dapat nilai akhir paling tinggi", "nilai final paling tinggi siapa",         "siapa yang dapet final paling tinggi", "final score paling tinggi siapa", "nilai akhir tertinggi",
-        "Siapa yang nilai finalnya tertinggi?", "Siapa nilai final tertingginya?"
-      ],
-      "responses": ["Nilai finals/uas tertinggi adalah {value}, dimiliki oleh {email}."]
-    },
-
-    {
-      "tag": "nilai_final_rata_rata",
-      "patterns": [
-        "berapa rata-rata nilai final", "berapa nilai rata-rata uas", "rata-rata final berapa", "rata-rata uas berapa", "berapa nilai akhir rata-rata",
-        "berapa rerata nilai final", "berapa rerata nilai uas", "berapa nilai rata-rata ujian akhir", "nilai final rata-rata berapa", "nilai uas rata-rata berapa",
-        "rata-rata final kelas ini", "rata-rata uas kelas ini", "berapa overall nilai final", "berapa overall nilai uas", "berapa mean nilai final",
-        "berapa nilai mean uas", "berapa nilai rata rata akhir", "nilai akhir semester rata-rata", "berapa nilai final rata", "berapa nilai uas rata",
-        "rata-rata ujian akhir semester", "nilai rata-rata uas berapa", "nilai rata-rata final berapa", "berapa statistik rata-rata uas", "berapa statistik final",
-        "berapa average nilai uas", "berapa average nilai final", "nilai average uas berapa", "average final berapa", "average uas berapa",
-        "berapa total rata-rata final", "berapa total rata-rata uas", "berapa nilai akhir rata-rata", "berapa nilai rata-rata tes akhir", "nilai akhir keseluruhan berapa",
-        "berapa distribusi rata-rata uas", "berapa distribusi rata-rata final", "berapa nilai umum uas", "berapa nilai umum final", "berapa skor rata-rata uas",
-        "Rata rata nilai final?", "Berapa nilai rata rata final?"
-      ],
-      "responses": ["Nilai rata-rata finals/uas adalah {value}"]
+      "responses": [
+        "Number of students with grade {grade}: {value}."
+      ]
     },
 
     {
-      "tag": "distribusi_nilai",
+      "tag": "attendance_lowest",
       "patterns": [
-        "berapa sebaran grade", "tampilkan distribusi nilai", "distribusi grade gimana", "nilai tersebar gimana", "sebaran grade siswa",
-        "ada berapa A sampai D", "berapa jumlah masing masing grade", "jumlah tiap grade", "ada berapa tiap nilai huruf", "berapa orang tiap grade",
-        "rekap semua nilai huruf", "grade apa yang paling banyak", "bisa liat distribusi grade?", "berapa siswa dapat tiap grade", "grade tersebar gimana",
-        "berapa yang dapet tiap nilai", "bisa tampilkan sebaran nilai?", "tampilkan jumlah semua grade", "jumlah siswa tiap huruf", "distribusi skor huruf gimana"
+        "who has the lowest attendance", "lowest attendance",
+        "who has the least attendance", "who has the worst attendance",
+        "who skips class the most", "which student has the lowest attendance",
+        "who has the lowest attendance rate", "who misses class the most",
+        "who has the minimum attendance", "who is absent the most",
+        "who has the lowest class attendance", "student with the lowest attendance",
+        "who attended the least", "who has the lowest presence",
+        "who has the poorest attendance", "who is absent the most often",
+        "lowest attendance rate", "who has the minimum attendance rate",
+        "who rarely comes to class", "who is the least present",
+        "who has the worst attendance record", "who skipped class the most"
       ],
-      "responses": ["Distribusi nilai/grade: {value}"]
-    },
-    {
-      "tag": "jumlah_siswa",
-      "patterns": [
-        "Ada berapa siswa?", "Total jumlah siswa", "Jumlah murid di data", "ada brp siswa", "siswa ada berapa",
-        "Berapa banyak siswa?", "Total murid berapa?", "Jumlah keseluruhan siswa?", "mau tau dong jumlah siswa di sini",
-        "Siswa ada berapa?", "Tampilkan jumlah siswa", "Semuanya ada berapa orang?", "ada brp orang yang ikut", "siswanya ada berapa ya?",
-        "kira kira ada berapa siswa secara keseluruhan", "berapa jumlah siswa?", "jumlah siswa", "ada brp jumlah siswa?", "ada berapa siswa?",
-        "jumlah siswa di kelas",
-        "Berapa total siswa?", "Jumlah murid berapa?", "Ada berapa siswa disini?", "Berapa orang di data?"
-      ],
-      "responses": ["Jumlah total siswa adalah {value}."]
-    },
-    {
-      "tag": "nilai_total_rata_rata",
-      "patterns": [
-        "Berapa rata-rata total skor?", "Rata-rata nilai total berapa?", "Total score rata-rata?", "Berapa average total score?", "Skor total rata-rata berapa?",
-        "Tunjukkan rata-rata total nilai", "Nilai total rata-rata siswa?", "Berapa rata total score?", "Rata total nilai siswa?", "Berapa rata-rata skor akhir?",
-        "Rata-rata dari total nilai?", "Berapa nilai akhir rata-rata?", "Skor total average-nya?", "Mean nilai total berapa?", "Berapa mean dari skor total?",
-        "Total nilai siswa rata-rata?", "Rata-rata score semua siswa?", "Berapa total score siswa?", "Tingkat rata-rata skor akhir?", "Berapa average semua nilai?",
-        "Rata rata nilai siswa?", "Berapa rata rata nilai total?"
-      ],
-      "responses": ["Rata-rata nilai total siswa adalah {value}."]
+      "responses": [
+        "The student with the lowest attendance is: {email} with {value}% attendance."
+      ]
     },
 
     {
-      "tag": "statistik_dataset",
+      "tag": "attendance_highest",
       "patterns": [
-        "Tampilkan statistik data",
-        "Tunjukkan statistik dataset",
-        "Saya ingin melihat statistik",
-        "Tampilkan grafik statistik",
-        "Lihat data statistik",
-        "Statistik datasetnya dong",
-        "Statistik datanya mana?",
-        "Bisa tunjukkan statistik data?",
-        "Perlihatkan grafik statistik",
-        "Tampilkan ringkasan statistik",
-        "Saya mau lihat statistik dataset",
-        "Tunjukkan analisis data",
-        "Statistik nilai dong",
-        "Lihat statistik keseluruhan",
-        "Statistik data tolong",
-        "Kasih grafik statistik data",
-        "Tampilkan data summary",
-        "Lihat summary dataset",
-        "Statistik keseluruhan mana?",
-        "Tampilkan informasi statistik"
+        "who has the highest attendance", "highest attendance",
+        "who has the best attendance", "who attends class the most",
+        "which student has the highest attendance",
+        "who has the highest attendance rate", "who never misses class",
+        "who has the maximum attendance", "who is never absent",
+        "who has perfect attendance", "student with the highest attendance",
+        "who attended the most", "who has the highest presence",
+        "who has full attendance", "who has the greatest attendance",
+        "highest attendance rate", "who has the maximum attendance rate",
+        "who is always present", "who never skips class",
+        "who has the best attendance record", "who attends every class"
       ],
-      "responses": ["Berikut statistik lengkap:\n{value}"]
+      "responses": [
+        "The student with the highest attendance is: {email} with {value}% attendance."
+      ]
+    },
+
+    {
+      "tag": "attendance_average",
+      "patterns": [
+        "what is the average attendance", "average attendance",
+        "what is the average attendance rate", "average attendance percentage",
+        "mean attendance", "what is the mean attendance rate",
+        "average class attendance", "what is the typical attendance",
+        "average attendance of students", "what is the average attendance percentage",
+        "mean attendance rate", "average student attendance",
+        "typical attendance percentage", "attendance on average",
+        "what percentage do students attend on average", "mean attendance percentage"
+      ],
+      "responses": [
+        "Average student attendance: {value}%."
+      ]
+    },
+
+    {
+      "tag": "pass_percentage",
+      "patterns": [
+        "what percentage of students passed", "how many students passed",
+        "pass rate", "what is the pass rate",
+        "what percent of students passed", "how many students passed the course",
+        "passing percentage", "what is the passing rate",
+        "how many students did not fail", "what percentage passed",
+        "what is the graduation rate", "how many students successfully passed",
+        "what percent passed the course", "what is the percentage of students who passed",
+        "how many students passed the exam", "how many passed",
+        "what is the success rate", "passing percentage of students",
+        "how many students are passing", "what is the passing percentage",
+        "how many students got a passing grade", "pass percentage"
+      ],
+      "responses": [
+        "Percentage of students who passed: {value}%."
+      ]
+    },
+
+    {
+      "tag": "assignment_average",
+      "patterns": [
+        "what is the average assignment score", "average assignment score",
+        "average assignment grade", "mean assignment score",
+        "what is the mean assignment score", "average of assignment scores",
+        "average assignment", "what is the average homework score",
+        "average score for assignments", "what is the typical assignment score",
+        "mean assignment grade", "what is the average assignment grade",
+        "average homework grade", "typical assignment score",
+        "how well do students do on assignments on average", "assignment scores on average"
+      ],
+      "responses": [
+        "Average assignment score: {value}."
+      ]
+    },
+
+    {
+      "tag": "midterm_highest",
+      "patterns": [
+        "who has the highest midterm score", "who got the highest midterm score",
+        "highest midterm score", "which student has the highest midterm score",
+        "who scored highest on the midterm", "best midterm score",
+        "who has the best midterm grade", "midterm highest score",
+        "who has the maximum midterm score", "who topped the midterm",
+        "who performed best on the midterm", "which student has the best midterm score",
+        "highest midterm grade", "who got the best midterm result",
+        "who aced the midterm", "best midterm performance",
+        "who has the greatest midterm score", "top midterm scorer",
+        "student with the highest midterm marks", "who scored the most on the midterm"
+      ],
+      "responses": [
+        "The highest midterm score is {value}, achieved by {email}."
+      ]
+    },
+
+    {
+      "tag": "midterm_lowest",
+      "patterns": [
+        "who has the lowest midterm score", "who got the lowest midterm score",
+        "lowest midterm score", "which student has the lowest midterm score",
+        "who scored lowest on the midterm", "worst midterm score",
+        "who has the worst midterm grade", "midterm lowest score",
+        "who has the minimum midterm score", "who failed the midterm",
+        "who performed worst on the midterm", "which student has the worst midterm score",
+        "lowest midterm grade", "who got the worst midterm result",
+        "who flopped the midterm", "worst midterm performance",
+        "who has the smallest midterm score", "lowest midterm scorer",
+        "student with the lowest midterm marks", "who scored the least on the midterm"
+      ],
+      "responses": [
+        "The lowest midterm score is {value}, achieved by {email}."
+      ]
+    },
+
+    {
+      "tag": "midterm_average",
+      "patterns": [
+        "what is the average midterm score", "average midterm score",
+        "average midterm grade", "mean midterm score",
+        "what is the mean midterm score", "average of midterm scores",
+        "average score for the midterm", "what is the typical midterm score",
+        "average midterm", "what is the average midterm grade",
+        "mean midterm grade", "what is the average of midterm scores",
+        "typical midterm score", "midterm scores on average",
+        "how well did students do on the midterm on average"
+      ],
+      "responses": [
+        "Average midterm score: {value}."
+      ]
+    },
+
+    {
+      "tag": "final_lowest",
+      "patterns": [
+        "who has the lowest final score", "who got the lowest final score",
+        "lowest final score", "lowest final exam score",
+        "which student has the lowest final score", "who scored lowest on the final",
+        "worst final score", "who has the worst final grade",
+        "final lowest score", "who has the minimum final score",
+        "who failed the final exam", "who performed worst on the final",
+        "lowest final grade", "who got the worst final result",
+        "who flopped the final", "worst final exam performance",
+        "who has the smallest final score", "lowest final scorer",
+        "student with the lowest final marks", "who scored the least on the final"
+      ],
+      "responses": [
+        "The lowest final score is {value}, achieved by {email}."
+      ]
+    },
+
+    {
+      "tag": "final_highest",
+      "patterns": [
+        "who has the highest final score", "who got the highest final score",
+        "highest final score", "highest final exam score",
+        "which student has the highest final score", "who scored highest on the final",
+        "best final score", "who has the best final grade",
+        "final highest score", "who has the maximum final score",
+        "who aced the final exam", "who performed best on the final",
+        "highest final grade", "who got the best final result",
+        "who topped the final", "best final exam performance",
+        "who has the greatest final score", "top final scorer",
+        "student with the highest final marks", "who scored the most on the final"
+      ],
+      "responses": [
+        "The highest final score is {value}, achieved by {email}."
+      ]
+    },
+
+    {
+      "tag": "final_average",
+      "patterns": [
+        "what is the average final score", "average final score",
+        "average final grade", "mean final score",
+        "what is the mean final score", "average of final scores",
+        "average score for the final", "what is the typical final score",
+        "average final", "what is the average final grade",
+        "mean final grade", "what is the average of final scores",
+        "typical final score", "final scores on average",
+        "how well did students do on the final on average"
+      ],
+      "responses": [
+        "Average final score: {value}."
+      ]
+    },
+
+    {
+      "tag": "grade_distribution",
+      "patterns": [
+        "what is the grade distribution", "grade distribution",
+        "show the grade distribution", "how are the grades distributed",
+        "distribution of grades", "how many students per grade",
+        "show the distribution of grades", "what are the counts for each grade",
+        "grade breakdown", "show me the grade distribution",
+        "what does the grade distribution look like", "how many students in each grade",
+        "distribution of letter grades", "what is the distribution of grades",
+        "how many students have each grade", "grade counts",
+        "show the grade breakdown", "distribution of grades please",
+        "what is the breakdown of grades", "how are students graded"
+      ],
+      "responses": [
+        "Grade distribution:\n{value}"
+      ]
+    },
+
+    {
+      "tag": "student_count",
+      "patterns": [
+        "how many students are there", "how many students",
+        "number of students", "total number of students",
+        "how many students in total", "how many students are in the dataset",
+        "count of students", "how many students in the data",
+        "total students", "how many students does the dataset have",
+        "how many people are in the dataset", "how many students are there in total",
+        "how many records in the dataset", "dataset size",
+        "how many rows are in the dataset", "how many students are enrolled",
+        "what is the total number of students", "how many students in total are there",
+        "give me the total count", "what is the total count", "how many records are there"
+      ],
+      "responses": [
+        "Total number of students: {value}."
+      ]
+    },
+
+    {
+      "tag": "total_average",
+      "patterns": [
+        "what is the average total score", "average total score",
+        "average total grade", "mean total score", "what is the average score",
+        "average of total scores", "average overall score",
+        "what is the mean total score", "average score of all students",
+        "average total", "what is the average total grade", "average overall grade",
+        "what is the mean overall score", "typical total score",
+        "total scores on average", "what is the average score of all students",
+        "average overall performance", "mean overall score"
+      ],
+      "responses": [
+        "Average total score: {value}."
+      ]
+    },
+
+    {
+      "tag": "dataset_statistics",
+      "patterns": [
+        "show dataset statistics", "show the dataset statistics",
+        "display the statistics", "show summary statistics",
+        "what are the dataset statistics", "display summary statistics",
+        "show me the dataset statistics", "show statistics of the dataset",
+        "dataset summary", "show the data summary",
+        "display descriptive statistics", "show the descriptive statistics",
+        "summary statistics of the dataset", "show the dataset summary",
+        "give me the statistics", "show the summary",
+        "display the summary statistics", "summary of the dataset",
+        "show all the statistics", "describe the dataset",
+        "what does the data look like", "show me the data"
+      ],
+      "responses": [
+        "Dataset statistics:\n{value}"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 """Clean and normalize the raw student dataset.
 
-Fixes applied to the raw export (Dataset_siswa.csv):
+Fixes applied to the raw export (data/raw/students_raw.csv):
 1. Participation_Score was on a 0-10 scale while every other score column was on
    a 0-100 scale. It is normalized to 0-100 (value * 10).
 2. Total_Score was not derived from the component scores (correlation ~0). It is
@@ -64,7 +64,7 @@ def main() -> None:
     for grade in GRADE_LABELS:
         count = int((df["Grade"] == grade).sum())
         mean_total = df.loc[df["Grade"] == grade, "Total_Score"].mean()
-        print(f"  {grade}: {count} siswa, Total_Score mean = {mean_total:.2f}")
+        print(f"  {grade}: {count} students, Total_Score mean = {mean_total:.2f}")
     print()
     print("Checks:")
     print(f"  Participation in 0-100 : {bool(df['Participation_Score'].between(0, 100).all())}")
