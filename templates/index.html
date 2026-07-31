@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chatbot analisis data mahasiswa berbasis TF-IDF dan Logistic Regression.">
+  <title>Chatbot Analisis Data Mahasiswa</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <img src="{{ url_for('static', filename='img/bot.png') }}" alt="Bot" class="avatar avatar-bot">
+      <div class="header-text">
+        <h1>Analisis Data Mahasiswa</h1>
+        <p>TF-IDF + Logistic Regression &middot; 5.000 mahasiswa</p>
+      </div>
+      <button id="suggest-toggle" class="suggest-toggle" title="Daftar pertanyaan" aria-label="Daftar pertanyaan">+</button>
+    </header>
+
+    <section id="suggest-panel" class="suggest-panel hidden" aria-hidden="true">
+      <p class="suggest-hint">Pilih pertanyaan untuk dikirim:</p>
+      <div id="suggest-list" class="suggest-list"></div>
+    </section>
+
+    <main id="messages" class="messages" role="log" aria-live="polite"></main>
+
+    <footer class="input-bar">
+      <input id="chat-input" type="text" placeholder="Tanyakan tentang data nilai mahasiswa..." maxlength="500" autocomplete="off">
+      <button id="send-btn" class="send-btn" aria-label="Kirim">&#10148;</button>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
