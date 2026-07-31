@@ -5,12 +5,12 @@ A web-based chatbot that answers questions about a dataset of **5,000 university
 It is the implementation of the published paper [*"Pengembangan Chatbot Analisis Data Mahasiswa dengan TF-IDF dan Logistic Regression"*](paper/jurnal-algoritma-logika-dan-komputasi-2026.pdf) (Jurnal Algoritma, Logika dan Komputasi, Vol. IX No. 01, 2026, pp. 875–885), extended and improved.
 
 <!--
-📸 SCREENSHOTS — follow the steps in the "Screenshots" section below, then
-   uncomment these two lines after saving the images into the assets/ folder:
+📸 SCREENSHOTS — these two images are already saved in the assets/ folder.
+-->
 
 ![Chatbot demo](assets/chat-demo.png)
+
 ![Journal paper cover](assets/journal-paper.png)
--->
 
 ## ✨ Features
 
@@ -83,16 +83,11 @@ recommended because they do not natively host persistent Python/Flask apps.
 5. Click **Reload**. Your chatbot is live at
    `https://<your-username>.pythonanywhere.com`.
 
-### 📸 Screenshots (how to add them)
+### 📸 Screenshots
 
-1. Run the app locally (steps above) and open http://localhost:5000.
-2. Ask a couple of questions so the chat shows a conversation, then take a
-   screenshot (e.g. <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) and save it as
-   `assets/chat-demo.png`.
-3. Open `paper/jurnal-algoritma-logika-dan-komputasi-2026.pdf` and screenshot
-   its first page (title/cover) as `assets/journal-paper.png`.
-4. Uncomment the two image lines in the "Screenshots" block at the top of this
-   README and commit.
+The chat demo and journal cover screenshots above are stored in `assets/`
+(`chat-demo.png`, `journal-paper.png`). To refresh them: run the app locally,
+take a screenshot of the conversation, and overwrite `assets/chat-demo.png`.
 
 ## 📂 Project Structure
 
