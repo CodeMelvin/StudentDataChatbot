@@ -2,6 +2,8 @@
 
 A web-based chatbot that answers questions about a dataset of **5,000 university students** using **Python (Flask)**, **scikit-learn (TF-IDF + Logistic Regression)**, and **pandas** — a natural-language interface to student score data.
 
+🔗 **Live demo:** https://mrvinjobs.pythonanywhere.com
+
 ![Chatbot demo](assets/chat-demo.png)
 
 ## ✨ Features
