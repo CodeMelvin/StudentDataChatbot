@@ -2,8 +2,6 @@
 
 A web-based chatbot that answers questions about a dataset of **5,000 university students** using **Python (Flask)**, **scikit-learn (TF-IDF + Logistic Regression)**, and **pandas** — a natural-language interface to student score data.
 
-It is the implementation of the published paper [*"Pengembangan Chatbot Analisis Data Mahasiswa dengan TF-IDF dan Logistic Regression"*](paper/jurnal-algoritma-logika-dan-komputasi-2026.pdf) (Jurnal Algoritma, Logika dan Komputasi, Vol. IX No. 01, 2026, pp. 875–885), extended and improved.
-
 ![Chatbot demo](assets/chat-demo.png)
 
 ## ✨ Features
@@ -118,6 +116,10 @@ StudentDataChatbot/
 ```
 
 ## 📚 Journal & Improvements
+
+This project is the implementation of the published paper
+[*"Pengembangan Chatbot Analisis Data Mahasiswa dengan TF-IDF dan Logistic Regression"*](paper/jurnal-algoritma-logika-dan-komputasi-2026.pdf),
+extended and improved.
 
 **Citation:** Regina Hillary, Aliya Cahyanti Wijaya, Melvin Wijaya Susanto,
 Kurniawan Sutanto, Marta Lenah Haryanti. *"Pengembangan Chatbot Analisis Data
