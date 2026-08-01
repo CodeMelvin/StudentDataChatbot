@@ -16,7 +16,6 @@ Run from the project root:
     python scripts/preprocess_dataset.py
 """
 
-import os
 from pathlib import Path
 
 import pandas as pd
