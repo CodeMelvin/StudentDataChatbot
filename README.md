@@ -2,8 +2,6 @@
 
 A web-based chatbot that answers questions about a dataset of **5,000 university students** using **Python (Flask)**, **scikit-learn (TF-IDF + Logistic Regression)**, and **pandas** — a natural-language interface to student score data.
 
-🔗 **Live demo:** https://mrvinjobs.pythonanywhere.com
-
 ![Chatbot demo](assets/chat-demo.png)
 
 ## ✨ Features
@@ -60,11 +58,6 @@ If the bot does not understand a question, it will say so and suggest what it *c
 
 > The intent model is stored in `models/intent_classifier.pkl`. If it is ever
 > missing or corrupted, the app retrains it automatically on startup.
-
-### Deploy to PythonAnywhere
-
-This app is deployed on [PythonAnywhere](https://www.pythonanywhere.com/) and
-live at https://mrvinjobs.pythonanywhere.com.
 
 ## 📂 Project Structure
 
