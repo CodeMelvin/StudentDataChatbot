@@ -61,29 +61,10 @@ If the bot does not understand a question, it will say so and suggest what it *c
 > The intent model is stored in `models/intent_classifier.pkl`. If it is ever
 > missing or corrupted, the app retrains it automatically on startup.
 
-### Deploy to PythonAnywhere (free)
+### Deploy to PythonAnywhere
 
-Fully compatible with the free **Beginner** plan — Vercel/Cloudflare are not
-recommended because they do not natively host persistent Python/Flask apps.
-
-1. Create a free account on [PythonAnywhere](https://www.pythonanywhere.com/)
-   and create a **Web app** (Manual configuration, Python 3.11+).
-2. Get the code onto the server (clone this repo or upload the files).
-3. Open the **Bash** console and install dependencies:
-   ```bash
-   pip install --user -r requirements.txt
-   ```
-4. In the Web tab, point the **WSGI configuration file** at `wsgi.py`.
-5. Click **Reload**. Your chatbot is live at
-   `https://<your-username>.pythonanywhere.com`.
-
-### 📸 Screenshots
-
-The chat demo screenshot appears at the top of this README, and the journal
-cover in the [Journal & Improvements](#-journal--improvements) section. Both are
-stored in `assets/` (`chat-demo.png`, `journal-paper.png`). To refresh them: run
-the app locally, take a screenshot of the conversation, and overwrite
-`assets/chat-demo.png`.
+This app is deployed on [PythonAnywhere](https://www.pythonanywhere.com/) and
+live at https://mrvinjobs.pythonanywhere.com.
 
 ## 📂 Project Structure
 
